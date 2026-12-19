@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cozy Polyglot Hub — 1-Year Mastery Edition</title>
+  <style>
+    /* =====================================================================
+       Cozy Polyglot Hub — 1-Year Mastery Edition
+       100% Self-Contained Inline CSS (Zero External CDNs / Zero Fonts)
+       Warm Cream #FFF9F0 • Dark Brown #4A3F35 • Soft Pastel Stationery
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFF9F0;
+      color: #4A3F35;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: 72px;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Sticky Top Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 249, 240, 0.96);
+      border-bottom: 2px solid #EFE3D3;
+      padding: 12px 16px;
+      box-shadow: 0 3px 12px rgba(74, 63, 53, 0.05);
+    }
+
+    .header-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #4A3F35;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7D6A5C;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-stars { background-color: #FFF2C2; color: #755800; border-color: #F0D67E; }
+    .pill-streak { background-color: #FFE4D4; color: #854217; border-color: #F2C3A2; }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2px solid #EBDCCB;
+      background-color: #FFFFFF;
+      color: #4A3F35;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hdr-btn:active { transform: scale(0.96); }
+
+    /* Pronunciation Speaker Button & Pulse Animation */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #EBDCCB;
+      background-color: #FFFFFF;
+      color: #4A3F35;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .speak-btn:active { transform: scale(0.92); }
+    .speak-btn.speaking {
+      background-color: #FFF0B8;
+      border-color: #EFC15F;
+      animation: speakPulse 0.8s ease-in-out infinite;
+    }
+    .speak-btn-sm {
+      width: 24px;
+      height: 24px;
+      font-size: 11.5px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    @keyframes speakPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 193, 95, 0.55); }
+      50% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(239, 193, 95, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 193, 95, 0); }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 16px 16px 0 16px;
+    }
+
+    /* Language Selector Tabs */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .lang-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .lang-card-btn {
+      background-color: #FFFFFF;
+      border: 2px solid #EFE3D3;
+      border-radius: 20px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 3px 10px rgba(74, 63, 53, 0.04);
+    }
+    .lang-card-btn:active { transform: scale(0.97); }
+    .lang-card-btn .l-emoji { font-size: 22px; line-height: 1.1; }
+    .lang-card-btn .l-name { font-size: 14.5px; font-weight: 800; color: #4A3F35; }
+    .lang-card-btn .l-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #F4ECE1;
+      color: #6B584B;
+    }
+
+    .lang-card-btn.active[data-lang="de"] { background-color: #FFF4D2; border-color: #EFC15F; }
+    .lang-card-btn.active[data-lang="ja"] { background-color: #FFE9EE; border-color: #EFA3B7; }
+    .lang-card-btn.active[data-lang="en"] { background-color: #E6F3FF; border-color: #93C5F2; }
+    .lang-card-btn.active[data-lang="es"] { background-color: #E5F6E8; border-color: #93D4A3; }
+
+    /* Mission & Timer Card */
+    .mission-card {
+      background-color: #FFFFFF;
+      border: 2px solid #EFE3D3;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(74, 63, 53, 0.04);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .mission-card { grid-template-columns: 1fr; }
+    }
+
+    .month-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .month-select {
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 2px solid #EBDCCB;
+      background-color: #FFF9F0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #4A3F35;
+      cursor: pointer;
+    }
+
+    .level-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background-color: #EDE6FF;
+      color: #4B328A;
+      border: 1.5px solid #D3C4F7;
+    }
+
+    .month-desc {
+      font-size: 12.5px;
+      color: #7D6A5C;
+      margin-bottom: 10px;
+    }
+
+    .complete-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Cozy 60-Minute Timer */
+    .timer-box {
+      background-color: #FFF6E8;
+      border: 2px solid #F2DEC1;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #8A6B4A;
+    }
+
+    .timer-digits {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      color: #4A3F35;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .timer-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Day 1–30 Interactive Tracker */
+    .day-grid-card {
+      background-color: #FFFFFF;
+      border: 2px solid #EFE3D3;
+      border-radius: 22px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(74, 63, 53, 0.04);
+    }
+
+    .day-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .day-grid-title { font-size: 14.5px; font-weight: 800; color: #4A3F35; }
+    .day-grid-meta {
+      font-size: 12px;
+      font-weight: 800;
+      color: #755800;
+      background-color: #FFF2C2;
+      border: 1.5px solid #F0D67E;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 720px) { .day-grid { grid-template-columns: repeat(6, 1fr); } }
+    @media (max-width: 440px) { .day-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .day-btn {
+      background-color: #FFF9F0;
+      border: 2px solid #EBDCCB;
+      border-radius: 12px;
+      padding: 8px 2px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #6B584B;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .day-btn:active { transform: scale(0.95); }
+    .day-btn.selected {
+      background-color: #FFDDB8;
+      border-color: #EFA765;
+      color: #4A3F35;
+    }
+    .day-btn.done {
+      background-color: #E3F6E5;
+      border-color: #9ED6A6;
+      color: #22542A;
+    }
+    .day-btn.done.selected {
+      background-color: #CCF0D2;
+      border-color: #5EB56B;
+    }
+    .day-btn .d-star { font-size: 10px; line-height: 1; }
+
+    /* Sub-Tabs */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background-color: #F3EAE0;
+      padding: 6px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .sub-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sub-tab-btn {
+      padding: 11px 8px;
+      border: none;
+      border-radius: 13px;
+      background: transparent;
+      color: #6E5C50;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sub-tab-btn.active {
+      background-color: #FFFFFF;
+      color: #4A3F35;
+      box-shadow: 0 3px 8px rgba(74, 63, 53, 0.08);
+    }
+
+    /* Main Panel */
+    .panel {
+      background-color: #FFFFFF;
+      border: 2px solid #EFE3D3;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(74, 63, 53, 0.05);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .panel-title { font-size: 17px; font-weight: 800; color: #4A3F35; }
+    .panel-sub { font-size: 12.5px; color: #7D6A5C; margin-bottom: 12px; }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 15px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-sm { padding: 8px 12px; font-size: 12.5px; border-radius: 12px; }
+    .btn-sage { background-color: #DDF3E1; border-color: #B2DFBA; color: #22542A; }
+    .btn-peach { background-color: #FFE5CE; border-color: #F4C49B; color: #7C3F14; }
+    .btn-butter { background-color: #FFF0B8; border-color: #EED474; color: #6E5200; }
+    .btn-lavender { background-color: #ECE3FF; border-color: #CFC0F5; color: #4A3285; }
+    .btn-sky { background-color: #E0F1FF; border-color: #B0D6F5; color: #1C4E78; }
+    .btn-neutral { background-color: #F5ECE1; border-color: #E6D7C5; color: #5C4B3F; }
+    .btn-danger { background-color: #FFE6EB; border-color: #F5BCC8; color: #992542; }
+
+    /* Progress Bar */
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6E5C50;
+      margin-bottom: 5px;
+    }
+    .prog-track {
+      width: 100%;
+      height: 11px;
+      background-color: #F4ECE1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9AD1A6, #F7C96B);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Word Bank Cards */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) { .word-grid { grid-template-columns: 1fr; } }
+
+    .word-card {
+      background-color: #FFF9F0;
+      border: 2px solid #EDE0D0;
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .word-card.is-review {
+      background-color: #F9F5FF;
+      border-color: #DDD0F7;
+    }
+    .word-card.is-mastered {
+      background-color: #F2FAF3;
+      border-color: #BCE2C2;
+    }
+    .word-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .word-term { font-size: 16px; font-weight: 800; color: #4A3F35; }
+    .word-pron { font-size: 12px; font-weight: 600; color: #7D6A5C; }
+    .word-meaning { font-size: 14px; font-weight: 700; color: #4A3F35; }
+    .word-example {
+      font-size: 12.5px;
+      color: #6B584B;
+      background-color: rgba(255, 255, 255, 0.88);
+      border-left: 3px solid #EBC680;
+      padding: 6px 8px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .badges-inline { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .review-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: #EAE0FF;
+      color: #4D318C;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .status-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chip-mastered { background-color: #DDF3E1; color: #22542A; }
+    .chip-learning { background-color: #FFF0D1; color: #7D5400; }
+
+    /* Form Box */
+    .form-box {
+      background-color: #F8F3EC;
+      border: 2px dashed #DFCEB9;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #E6D7C5;
+      background-color: #FFFFFF;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .input:focus { border-color: #D9A959; }
+
+    /* Grammar Lesson Cards */
+    .lesson-card {
+      background-color: #FFF9EB;
+      border: 2px solid #F3DFAA;
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+    .lesson-card.lavender { background-color: #F6F2FF; border-color: #DCD0F7; }
+    .lesson-card.sage { background-color: #F2FAF3; border-color: #C4E6CA; }
+    .lesson-card h3 { font-size: 15.5px; font-weight: 800; color: #4A3F35; margin-bottom: 6px; }
+    .lesson-card p { font-size: 13.5px; color: #5C4B3F; margin-bottom: 8px; }
+    .pattern-box {
+      background-color: #FFFFFF;
+      border: 1.5px solid rgba(74, 63, 53, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #4A3F35;
+      margin: 6px 0 8px 0;
+    }
+    .model-list { margin: 6px 0 0 0; padding-left: 18px; font-size: 13.5px; color: #4A3F35; }
+    .model-list li { margin-bottom: 6px; }
+
+    /* Quiz */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .quiz-q-card {
+      background-color: #FFF9F0;
+      border: 2px solid #EDE0D0;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .quiz-q-type {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: #E0F1FF;
+      color: #1C4E78;
+      margin-bottom: 8px;
+      margin-right: 6px;
+    }
+    .quiz-q-text { font-size: 20px; font-weight: 800; color: #4A3F35; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .quiz-q-sub { font-size: 13px; color: #7D6A5C; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+    @media (max-width: 580px) { .quiz-opts { grid-template-columns: 1fr; } }
+
+    .quiz-opt {
+      background-color: #FFFFFF;
+      border: 2px solid #EBDCCB;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { background-color: #DDF3E1; border-color: #6CC47E; color: #1D4D25; }
+    .quiz-opt.wrong { background-color: #FFE6EB; border-color: #EB8D9E; color: #8A1E35; }
+
+    .fill-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .fill-row .input { flex: 1; min-width: 180px; }
+
+    /* Sentence Unscramble Tiles */
+    .unscramble-answer-box {
+      min-height: 54px;
+      background-color: #FFFFFF;
+      border: 2px dashed #D8C5B0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .unscramble-pool { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .word-tile {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 2px solid #E2D1BC;
+      background-color: #FFF7EB;
+      color: #4A3F35;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .word-tile.placed { background-color: #E3F2FF; border-color: #9CC8F0; color: #1D4B75; }
+    .word-tile.used { opacity: 0.35; pointer-events: none; }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background-color: #DDF3E1; border: 1.5px solid #B2DFBA; color: #22542A; }
+    .feedback-box.bad { background-color: #FFE6EB; border: 1.5px solid #F5BCC8; color: #8A1E35; }
+    .feedback-box.info { background-color: #FFF6D6; border: 1.5px solid #F0DC92; color: #6E5200; }
+
+    /* Writing Practice Studio */
+    .prompt-card {
+      background-color: #F6F2FF;
+      border: 2px solid #DCD0F7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .prompt-card h3 { font-size: 14.5px; font-weight: 800; color: #4A3285; margin-bottom: 5px; }
+    .prompt-card p { font-size: 13.5px; color: #4A3F35; }
+
+    .target-words-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .target-chip {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1.5px solid #D3C4F7;
+      color: #4A3285;
+    }
+    .target-chip.rev {
+      background-color: #FFF3C4;
+      border-color: #EED474;
+      color: #6E5200;
+    }
+
+    .lined-textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 2px solid #E5D6C3;
+      background-color: #FFF9F0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 29px,
+        #EFE3D3 29px,
+        #EFE3D3 30px
+      );
+      line-height: 30px;
+      font-size: 14.5px;
+      color: #4A3F35;
+      resize: vertical;
+      outline: none;
+    }
+    .writing-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7D6A5C;
+      margin: 6px 0 12px 0;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .model-key-box {
+      background-color: #F2FAF3;
+      border: 2px solid #C2E5C7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: none;
+    }
+    .model-key-box.show { display: block; }
+    .model-key-box h4 { font-size: 14px; font-weight: 800; color: #22542A; margin-bottom: 6px; }
+    .checklist { list-style: none; padding: 0; margin: 8px 0 0 0; }
+    .checklist li { font-size: 13px; color: #3E5442; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px; }
+
+    /* Modals — STRICTLY HIDDEN & NON-BLOCKING WHEN CLOSED */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(74, 63, 53, 0.45);
+      display: none;
+      pointer-events: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-overlay.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background-color: #FFF9F0;
+      border: 2px solid #EFE3D3;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 480px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(74, 63, 53, 0.22);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-close {
+      background-color: #F3E9DD;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+      color: #6E5C50;
+      cursor: pointer;
+    }
+    .textarea-plain {
+      width: 100%;
+      min-height: 130px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid #E6D7C5;
+      background-color: #FFFFFF;
+      font-size: 12.5px;
+      margin: 8px 0;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* Toast — strictly pointer-events: none */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #4A3F35;
+      color: #FFF9F0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1200;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">🌸 Cozy Polyglot Hub</div>
+        <div class="brand-sub">1-Year Mastery Edition • Daily Rotating Curriculum</div>
+      </div>
+      <div class="header-controls">
+        <span class="pill pill-stars" id="totalStarsPill">⭐ 0 Stars</span>
+        <span class="pill pill-streak" id="streakPill">🔥 0-Day Streak</span>
+        <button type="button" class="hdr-btn" id="speedBtn" title="Voice speed">🐇 1.0x</button>
+        <button type="button" class="hdr-btn" id="soundBtn">🔔 On</button>
+        <button type="button" class="hdr-btn" id="backupBtn">💾 Backup</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Free-Choice Language Tabs -->
+    <nav class="lang-grid" aria-label="Choose a language">
+      <button type="button" class="lang-card-btn" data-lang="de">
+        <span class="l-emoji">🇩🇪</span>
+        <span class="l-name">German</span>
+        <span class="l-badge" id="badge-de">M1 • A2→B2</span>
+      </button>
+      <button type="button" class="lang-card-btn" data-lang="ja">
+        <span class="l-emoji">🇯🇵</span>
+        <span class="l-name">Japanese</span>
+        <span class="l-badge" id="badge-ja">M1 • N5→N3</span>
+      </button>
+      <button type="button" class="lang-card-btn" data-lang="en">
+        <span class="l-emoji">🇬🇧</span>
+        <span class="l-name">English</span>
+        <span class="l-badge" id="badge-en">M1 • C1/C2</span>
+      </button>
+      <button type="button" class="lang-card-btn" data-lang="es">
+        <span class="l-emoji">🇪🇸</span>
+        <span class="l-name">Spanish</span>
+        <span class="l-badge" id="badge-es">M1 • A1→B1</span>
+      </button>
+    </nav>
+
+    <!-- 12-Month Selector & 60-Minute Timer -->
+    <section class="mission-card">
+      <div>
+        <div class="month-row">
+          <select class="month-select" id="monthSelect" aria-label="Select Month"></select>
+          <span class="level-pill" id="levelPill">A2 Core • Day 1</span>
+        </div>
+        <p class="month-desc" id="monthDesc">Today's unique lesson set with light spaced-repetition review.</p>
+        <div class="complete-row">
+          <button type="button" class="btn btn-butter btn-sm" id="completeDayBtn">⭐ Mark Day 1 Complete</button>
+          <span style="font-size:12px; font-weight:700; color:#7D6A5C;" id="langSessionsLabel">0 stars</span>
+        </div>
+      </div>
+
+      <div class="timer-box">
+        <div>
+          <span class="timer-label">Cozy 60-Min Timer</span>
+          <span class="timer-digits" id="timerDisplay">60:00</span>
+        </div>
+        <div class="timer-btns">
+          <button type="button" class="btn btn-sage btn-sm" id="timerStartBtn">Start</button>
+          <button type="button" class="btn btn-neutral btn-sm" id="timerResetBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day 1–30 Interactive Tracker Grid -->
+    <section class="day-grid-card" aria-label="Day 1 to 30 Tracker">
+      <div class="day-grid-header">
+        <span class="day-grid-title" id="dayGridTitle">📅 Month 1 Daily Tracker</span>
+        <span class="day-grid-meta" id="dayGridMeta">Days Completed: 0 / 30</span>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </section>
+
+    <!-- 4 Study Tabs -->
+    <div class="sub-tabs" role="tablist">
+      <button type="button" class="sub-tab-btn active" data-tab="words">📚 Word Bank (15)</button>
+      <button type="button" class="sub-tab-btn" data-tab="grammar">📖 Grammar Note</button>
+      <button type="button" class="sub-tab-btn" data-tab="quiz">🎯 30-Q Quiz</button>
+      <button type="button" class="sub-tab-btn" data-tab="writing">✍️ Writing Studio</button>
+    </div>
+
+    <!-- Main Dynamic Panel -->
+    <main class="panel" id="mainPanel"></main>
+  </div>
+
+  <!-- Bulk Import Modal -->
+  <div class="modal-overlay" id="bulkModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:17px; font-weight:800;">📋 Bulk Import Words</h3>
+        <button type="button" class="modal-close" id="closeBulkBtn">&times;</button>
+      </div>
+      <p style="font-size:12.5px; color:#6E5C50; margin-bottom:6px;">
+        Paste one entry per line:<br />
+        <strong>word | reading/note | meaning | example</strong>
+      </p>
+      <textarea class="textarea-plain" id="bulkTextarea" placeholder="sich gewöhnen an | + Akk | to get used to | Ich gewöhne mich an den Plan."></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-neutral btn-sm" id="cancelBulkBtn">Cancel</button>
+        <button type="button" class="btn btn-sage btn-sm" id="confirmBulkBtn">Import All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div class="modal-overlay" id="backupModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:17px; font-weight:800;">💾 Backup &amp; Restore</h3>
+        <button type="button" class="modal-close" id="closeBackupBtn">&times;</button>
+      </div>
+      <p style="font-size:12.5px; color:#6E5C50; margin-bottom:8px;">
+        Export your saved progress as JSON or paste a backup below to restore.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <button type="button" class="btn btn-butter btn-sm" id="exportJsonBtn">Download JSON</button>
+        <button type="button" class="btn btn-sky btn-sm" id="copyJsonBtn">Copy JSON</button>
+      </div>
+      <textarea class="textarea-plain" id="backupTextarea" placeholder="Paste saved JSON here..."></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-danger btn-sm" id="resetAllBtn">Reset All</button>
+        <button type="button" class="btn btn-neutral btn-sm" id="cancelBackupBtn">Close</button>
+        <button type="button" class="btn btn-sage btn-sm" id="restoreJsonBtn">Restore</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var STORAGE_KEY = 'cozy_polyglot_1year_v4';
+      var LANG_KEYS = ['de', 'ja', 'en', 'es'];
+      var LANG_META = {
+        de: { name: 'German', emoji: '🇩🇪', locale: 'de-DE' },
+        ja: { name: 'Japanese', emoji: '🇯🇵', locale: 'ja-JP' },
+        en: { name: 'English', emoji: '🇬🇧', locale: 'en-US' },
+        es: { name: 'Spanish', emoji: '🇪🇸', locale: 'es-ES' }
+      };
+
+      /* =====================================================================
+         12-MONTH PROGRESSION STAGES
+         ===================================================================== */
+      function getMonthStage(lang, m) {
+        if (lang === 'de') {
+          if (m <= 3) return { tier: 0, label: 'A2 Core', desc: 'Everyday fluency, separable verbs & Perfekt.' };
+          if (m <= 6) return { tier: 1, label: 'A2→B1 Bridge', desc: 'Connectors (weil/obwohl/deshalb), cases & storytelling.' };
+          if (m <= 9) return { tier: 2, label: 'B1 Fluency', desc: 'Opinions, Konjunktiv II & natural idioms.' };
+          return { tier: 3, label: 'B1→B2 Mastery', desc: 'Nuanced arguments, passive voice & formal expression.' };
+        }
+        if (lang === 'ja') {
+          if (m <= 3) return { tier: 0, label: 'N5 Core', desc: 'Core verbs, particles (は/が/を/に/で) & daily phrases.' };
+          if (m <= 6) return { tier: 1, label: 'N5→N4 Bridge', desc: 'Te-form connections, polite requests & desires.' };
+          if (m <= 9) return { tier: 2, label: 'N4 Fluency', desc: 'Potential form, advice & everyday kanji.' };
+          return { tier: 3, label: 'N4→N3 Mastery', desc: 'Natural conversation nuance, reasons & longer writing.' };
+        }
+        if (lang === 'en') {
+          if (m <= 3) return { tier: 0, label: 'C1/C2 Vocab', desc: 'High-precision adjectives, verbs & crisp articulation.' };
+          if (m <= 6) return { tier: 1, label: 'C1/C2 Idioms', desc: 'Natural native phrasing, collocations & tone.' };
+          if (m <= 9) return { tier: 2, label: 'Academic Prose', desc: 'Analytical writing, nominalization & clarity.' };
+          return { tier: 3, label: 'C2 Rhetoric', desc: 'Rhetorical inversion, nuance & expressive mastery.' };
+        }
+        if (m <= 3) return { tier: 0, label: 'A1 Basics', desc: 'Greetings, ser/estar basics & core present verbs.' };
+        if (m <= 6) return { tier: 1, label: 'A1→A2 Bridge', desc: 'Daily routines, reflexive verbs & ir a + infinitive.' };
+        if (m <= 9) return { tier: 2, label: 'A2 Everyday', desc: 'Connectors, stem-changing verbs & storytelling.' };
+        return { tier: 3, label: 'A2→B1 Bridge', desc: 'Opinions, reasons & confident longer paragraphs.' };
+      }
+
+      /* =====================================================================
+         CURATED VOCABULARY POOLS (36 words/language for rich daily rotation)
+         ===================================================================== */
+      var VOCAB_POOLS = {
+        de: [
+          { id: 'de-01', term: 'sich entspannen', pron: 'reflexive verb', meaning: 'to relax / unwind', example: 'Am Wochenende möchte ich mich entspannen.' },
+          { id: 'de-02', term: 'erledigen', pron: 'verb (hat erledigt)', meaning: 'to get done / finish', example: 'Ich muss heute noch zwei Aufgaben erledigen.' },
+          { id: 'de-03', term: 'gemütlich', pron: 'adjective', meaning: 'cozy / comfortable', example: 'Mein Schreibtisch ist jetzt sehr gemütlich.' },
+          { id: 'de-04', term: 'einkaufen', pron: 'separable verb', meaning: 'to go shopping', example: 'Ich kaufe nach dem Unterricht ein.' },
+          { id: 'de-05', term: 'aufräumen', pron: 'separable verb', meaning: 'to tidy up', example: 'Zuerst räume ich mein Zimmer auf.' },
+          { id: 'de-06', term: 'die Erfahrung', pron: 'noun (die -en)', meaning: 'experience', example: 'Das war eine tolle Erfahrung.' },
+          { id: 'de-07', term: 'obwohl', pron: 'conjunction', meaning: 'although', example: 'Ich lerne, obwohl ich müde bin.' },
+          { id: 'de-08', term: 'deshalb', pron: 'adverb', meaning: 'therefore', example: 'Es regnet, deshalb bleibe ich drinnen.' },
+          { id: 'de-09', term: 'pünktlich', pron: 'adjective', meaning: 'on time / punctual', example: 'Der Zug kommt heute pünktlich an.' },
+          { id: 'de-10', term: 'ausreichen', pron: 'separable verb', meaning: 'to be enough', example: 'Eine Stunde reicht völlig aus.' },
+          { id: 'de-11', term: 'eigentlich', pron: 'adverb', meaning: 'actually', example: 'Eigentlich bin ich abends am produktivsten.' },
+          { id: 'de-12', term: 'der Termin', pron: 'noun (der -e)', meaning: 'appointment', example: 'Ich habe um zwei Uhr einen Termin.' },
+          { id: 'de-13', term: 'erklären', pron: 'verb', meaning: 'to explain', example: 'Kannst du diese Regel nochmal erklären?' },
+          { id: 'de-14', term: 'die Gewohnheit', pron: 'noun (die -en)', meaning: 'habit', example: 'Kleine Gewohnheiten verändern alles.' },
+          { id: 'de-15', term: 'erreichen', pron: 'verb', meaning: 'to achieve / reach', example: 'Ich möchte dieses Jahr B2 erreichen.' },
+          { id: 'de-16', term: 'vorbereiten', pron: 'separable verb', meaning: 'to prepare', example: 'Ich bereite den Unterricht am Morgen vor.' },
+          { id: 'de-17', term: 'anfangen', pron: 'separable verb', meaning: 'to begin / start', example: 'Wir fangen pünktlich um vier Uhr an.' },
+          { id: 'de-18', term: 'aufhören', pron: 'separable verb', meaning: 'to stop / quit', example: 'Um neun Uhr höre ich mit dem Lernen auf.' },
+          { id: 'de-19', term: 'die Pause', pron: 'noun (die -n)', meaning: 'break / pause', example: 'Nach dem Essen mache ich eine kurze Pause.' },
+          { id: 'de-20', term: 'sich konzentrieren', pron: 'reflexive verb', meaning: 'to concentrate', example: 'Mit einem leeren Tisch konzentriere ich mich besser.' },
+          { id: 'de-21', term: 'trotzdem', pron: 'adverb', meaning: 'nevertheless / anyway', example: 'Ich bin müde, trotzdem schreibe ich drei Sätze.' },
+          { id: 'de-22', term: 'auswählen', pron: 'separable verb', meaning: 'to choose / select', example: 'Ich wähle heute eine neue Sprache aus.' },
+          { id: 'de-23', term: 'der Fortschritt', pron: 'noun (der -e)', meaning: 'progress', example: 'Jeder kleine Tag bringt neuen Fortschritt.' },
+          { id: 'de-24', term: 'vergessen', pron: 'verb (hat vergessen)', meaning: 'to forget', example: 'Ich habe mein Heft fast vergessen.' },
+          { id: 'de-25', term: 'wiederholen', pron: 'verb', meaning: 'to repeat / review', example: 'Ich wiederhole die Wörter von gestern.' },
+          { id: 'de-26', term: 'überrascht', pron: 'adjective', meaning: 'surprised', example: 'Ich bin über mein Ergebnis überrascht.' },
+          { id: 'de-27', term: 'sich lohnen', pron: 'reflexive verb', meaning: 'to be worth it', example: 'Das tägliche Üben lohnt sich wirklich.' },
+          { id: 'de-28', term: 'die Lösung', pron: 'noun (die -en)', meaning: 'solution / answer', example: 'Hier findest du die richtige Lösung.' },
+          { id: 'de-29', term: 'unterstützen', pron: 'verb', meaning: 'to support', example: 'Meine Freunde unterstützen mich sehr.' },
+          { id: 'de-30', term: 'selbstständig', pron: 'adjective', meaning: 'independent(ly)', example: 'Ich lerne gern selbstständig zu Hause.' },
+          { id: 'de-31', term: 'die Umgebung', pron: 'noun (die -en)', meaning: 'surroundings / environment', example: 'Eine ruhige Umgebung hilft beim Denken.' },
+          { id: 'de-32', term: 'sich gewöhnen an', pron: 'verb + Akk', meaning: 'to get used to', example: 'Ich gewöhne mich an den neuen Plan.' },
+          { id: 'de-33', term: 'beantworten', pron: 'verb', meaning: 'to answer', example: 'Ich beantworte alle dreißig Fragen.' },
+          { id: 'de-34', term: 'verbessern', pron: 'verb', meaning: 'to improve', example: 'Ich möchte meine Aussprache verbessern.' },
+          { id: 'de-35', term: 'die Geduld', pron: 'noun (die, sg.)', meaning: 'patience', example: 'Für Sprachen braucht man etwas Geduld.' },
+          { id: 'de-36', term: 'sinnvoll', pron: 'adjective', meaning: 'meaningful / sensible', example: 'Eine kurze Wiederholung ist sehr sinnvoll.' }
+        ],
+        ja: [
+          { id: 'ja-01', term: '食べる', pron: 'taberu (たべる)', meaning: 'to eat', example: '朝ごはんにパンを食べます。' },
+          { id: 'ja-02', term: '飲む', pron: 'nomu (のむ)', meaning: 'to drink', example: '温かいお茶を飲みます。' },
+          { id: 'ja-03', term: '行く', pron: 'iku (いく)', meaning: 'to go', example: '明日カフェに行きます。' },
+          { id: 'ja-04', term: '見る', pron: 'miru (みる)', meaning: 'to see / watch', example: '日本語の動画を見ます。' },
+          { id: 'ja-05', term: '聞く', pron: 'kiku (きく)', meaning: 'to listen / ask', example: '音楽を聞きながら勉強します。' },
+          { id: 'ja-06', term: '書く', pron: 'kaku (かく)', meaning: 'to write', example: 'ノートに毎日書きます。' },
+          { id: 'ja-07', term: '読む', pron: 'yomu (よむ)', meaning: 'to read', example: '本を少し読みます。' },
+          { id: 'ja-08', term: '勉強する', pron: 'benkyou suru', meaning: 'to study', example: '夜に日本語を勉強します。' },
+          { id: 'ja-09', term: '友達', pron: 'tomodachi (ともだち)', meaning: 'friend', example: '友達と英語で話します。' },
+          { id: 'ja-10', term: '時間', pron: 'jikan (じかん)', meaning: 'time', example: '今は時間があります。' },
+          { id: 'ja-11', term: '今日', pron: 'kyou (きょう)', meaning: 'today', example: '今日はとてもいい天気です。' },
+          { id: 'ja-12', term: '大丈夫', pron: 'daijoubu (だいじょうぶ)', meaning: 'all right / okay', example: 'ゆっくりで大丈夫です。' },
+          { id: 'ja-13', term: '準備する', pron: 'junbi suru', meaning: 'to prepare', example: '授業の準備をします。' },
+          { id: 'ja-14', term: '続ける', pron: 'tsuzukeru (つづける)', meaning: 'to continue', example: '毎日少しずつ続けます。' },
+          { id: 'ja-15', term: '分かる', pron: 'wakaru (わかる)', meaning: 'to understand', example: '少しずつ分かります。' },
+          { id: 'ja-16', term: '起きる', pron: 'okiru (おきる)', meaning: 'to wake up', example: '八時に起きます。' },
+          { id: 'ja-17', term: '寝る', pron: 'neru (ねる)', meaning: 'to sleep / go to bed', example: '十一時に寝ます。' },
+          { id: 'ja-18', term: '掃除する', pron: 'souji suru (そうじする)', meaning: 'to clean', example: '部屋を掃除します。' },
+          { id: 'ja-19', term: '洗濯する', pron: 'sentaku suru (せんたくする)', meaning: 'to do laundry', example: '火曜日に洗濯します。' },
+          { id: 'ja-20', term: '休む', pron: 'yasumu (やすむ)', meaning: 'to rest', example: '午後に少し休みます。' },
+          { id: 'ja-21', term: '覚える', pron: 'oboeru (おぼえる)', meaning: 'to memorize', example: '新しい言葉を覚えます。' },
+          { id: 'ja-22', term: '忘れる', pron: 'wasureru (わすれる)', meaning: 'to forget', example: '答えを忘れません。' },
+          { id: 'ja-23', term: '教える', pron: 'oshieru (おしえる)', meaning: 'to teach / tell', example: '水曜日に英語を教えます。' },
+          { id: 'ja-24', term: '静か', pron: 'shizuka (しずか)', meaning: 'quiet', example: '夜は静かです。' },
+          { id: 'ja-25', term: '簡単', pron: 'kantan (かんたん)', meaning: 'easy / simple', example: 'この問題は簡単です。' },
+          { id: 'ja-26', term: '難しい', pron: 'muzukashii (むずかしい)', meaning: 'difficult', example: '漢字は少し難しいです。' },
+          { id: 'ja-27', term: '楽しい', pron: 'tanoshii (たのしい)', meaning: 'fun / enjoyable', example: '毎日の勉強は楽しいです。' },
+          { id: 'ja-28', term: '大切', pron: 'taisetsu (たいせつ)', meaning: 'important / precious', example: '習慣はとても大切です。' },
+          { id: 'ja-29', term: '練習する', pron: 'renshuu suru', meaning: 'to practice', example: '書く練習をします。' },
+          { id: 'ja-30', term: '始める', pron: 'hajimeru (はじめる)', meaning: 'to start / begin', example: '今から始めます。' },
+          { id: 'ja-31', term: '終わる', pron: 'owaru (おわる)', meaning: 'to finish / end', example: '八時半に終わります。' },
+          { id: 'ja-32', term: '元気', pron: 'genki (げんき)', meaning: 'healthy / energetic', example: '今日も元気です。' },
+          { id: 'ja-33', term: '毎日', pron: 'mainichi (まいにち)', meaning: 'every day', example: '毎日一時間勉強します。' },
+          { id: 'ja-34', term: '少し', pron: 'sukoshi (すこし)', meaning: 'a little', example: '少しだけ休みます。' },
+          { id: 'ja-35', term: '質問', pron: 'shitsumon (しつもん)', meaning: 'question', example: '質問があります。' },
+          { id: 'ja-36', term: '答え', pron: 'kotae (こたえ)', meaning: 'answer', example: '答えを見ます。' }
+        ],
+        en: [
+          { id: 'en-01', term: 'ephemeral', pron: 'adj.', meaning: 'lasting a very short time', example: 'Morning mist is ephemeral and fades quickly.' },
+          { id: 'en-02', term: 'pragmatic', pron: 'adj.', meaning: 'sensible and realistic', example: 'She took a pragmatic approach to studying.' },
+          { id: 'en-03', term: 'meticulous', pron: 'adj.', meaning: 'showing great attention to detail', example: 'He keeps meticulous grammar notes.' },
+          { id: 'en-04', term: 'ameliorate', pron: 'verb', meaning: 'to make a bad situation better', example: 'Clearing your desk helps ameliorate fatigue.' },
+          { id: 'en-05', term: 'ubiquitous', pron: 'adj.', meaning: 'present everywhere', example: 'Digital flashcards have become ubiquitous.' },
+          { id: 'en-06', term: 'conundrum', pron: 'noun', meaning: 'a confusing problem', example: 'Balancing rest and ambition feels like a conundrum.' },
+          { id: 'en-07', term: 'eloquent', pron: 'adj.', meaning: 'fluent and persuasive', example: 'She gave an eloquent explanation.' },
+          { id: 'en-08', term: 'mitigate', pron: 'verb', meaning: 'to make less severe', example: 'Short naps mitigate afternoon exhaustion.' },
+          { id: 'en-09', term: 'quintessential', pron: 'adj.', meaning: 'the most perfect example', example: 'Tea and a warm lamp is the quintessential setup.' },
+          { id: 'en-10', term: 'serendipity', pron: 'noun', meaning: 'fortunate discovery by chance', example: 'Finding a great partner felt like serendipity.' },
+          { id: 'en-11', term: 'candid', pron: 'adj.', meaning: 'truthful and straightforward', example: 'She gave a candid account of her routine.' },
+          { id: 'en-12', term: 'nuance', pron: 'noun', meaning: 'a subtle shade of meaning', example: 'Fluency means noticing subtle nuance.' },
+          { id: 'en-13', term: 'alleviate', pron: 'verb', meaning: 'to relieve stress or difficulty', example: 'Small routines alleviate decision fatigue.' },
+          { id: 'en-14', term: 'resilience', pron: 'noun', meaning: 'ability to recover quickly', example: 'Consistent effort builds quiet resilience.' },
+          { id: 'en-15', term: 'juxtapose', pron: 'verb', meaning: 'to place side by side for contrast', example: 'The essay juxtaposes theory with practice.' },
+          { id: 'en-16', term: 'lucid', pron: 'adj.', meaning: 'expressed clearly; easy to understand', example: 'She offered a lucid summary of the rule.' },
+          { id: 'en-17', term: 'cogent', pron: 'adj.', meaning: 'clear, logical, and convincing', example: 'He presented a cogent argument for rest.' },
+          { id: 'en-18', term: 'bolster', pron: 'verb', meaning: 'to strengthen or support', example: 'Daily review helps bolster long-term recall.' },
+          { id: 'en-19', term: 'salient', pron: 'adj.', meaning: 'most noticeable or important', example: 'Highlight the salient details first.' },
+          { id: 'en-20', term: 'tenacious', pron: 'adj.', meaning: 'persistent and determined', example: 'Tenacious learners outlast sudden motivation.' },
+          { id: 'en-21', term: 'catalyst', pron: 'noun', meaning: 'something that sparks change', example: 'A clean desk was the catalyst for focus.' },
+          { id: 'en-22', term: 'discerning', pron: 'adj.', meaning: 'having good judgment', example: 'Discerning readers notice subtle tone shifts.' },
+          { id: 'en-23', term: 'articulate', pron: 'verb / adj.', meaning: 'to express clearly and fluently', example: 'She can articulate complex ideas with ease.' },
+          { id: 'en-24', term: 'esoteric', pron: 'adj.', meaning: 'understood by only a small group', example: 'Avoid overly esoteric jargon in class.' },
+          { id: 'en-25', term: 'fastidious', pron: 'adj.', meaning: 'very attentive to accuracy and order', example: 'She is fastidious about her notebook layout.' },
+          { id: 'en-26', term: 'galvanize', pron: 'verb', meaning: 'to shock or excite into action', example: 'Small wins galvanize daily momentum.' },
+          { id: 'en-27', term: 'inevitable', pron: 'adj.', meaning: 'certain to happen', example: 'Progress is inevitable with daily effort.' },
+          { id: 'en-28', term: 'paradigm', pron: 'noun', meaning: 'a typical model or pattern', example: 'Spaced repetition shifted her study paradigm.' },
+          { id: 'en-29', term: 'recapitulate', pron: 'verb', meaning: 'to summarize and restate main points', example: 'Let us recapitulate the core grammar rules.' },
+          { id: 'en-30', term: 'scrutinize', pron: 'verb', meaning: 'to examine closely and carefully', example: 'Scrutinize your writing draft for precision.' },
+          { id: 'en-31', term: 'temperament', pron: 'noun', meaning: 'a person’s natural disposition', example: 'Her calm temperament suits teaching well.' },
+          { id: 'en-32', term: 'unequivocal', pron: 'adj.', meaning: 'leaving no doubt; unambiguous', example: 'The feedback was unequivocal and encouraging.' },
+          { id: 'en-33', term: 'versatile', pron: 'adj.', meaning: 'able to adapt to many functions', example: 'She is a versatile language educator.' },
+          { id: 'en-34', term: 'whimsical', pron: 'adj.', meaning: 'playfully quaint or fanciful', example: 'A whimsical calendar reduces study stress.' },
+          { id: 'en-35', term: 'zenith', pron: 'noun', meaning: 'the peak or highest point', example: 'Her focus reaches its zenith in the evening.' },
+          { id: 'en-36', term: 'concise', pron: 'adj.', meaning: 'brief but comprehensive', example: 'Aim for concise and memorable examples.' }
+        ],
+        es: [
+          { id: 'es-01', term: 'Hola', pron: 'OH-lah', meaning: 'hello / hi', example: '¡Hola! ¿Cómo estás hoy?' },
+          { id: 'es-02', term: 'Buenos días', pron: 'BWEH-nohs DEE-ahs', meaning: 'good morning', example: 'Buenos días, hora de estudiar.' },
+          { id: 'es-03', term: 'Gracias', pron: 'GRAH-syahs', meaning: 'thank you', example: 'Muchas gracias por tu ayuda.' },
+          { id: 'es-04', term: 'Por favor', pron: 'pohr fah-VOHR', meaning: 'please', example: 'Un café con leche, por favor.' },
+          { id: 'es-05', term: 'hablar', pron: 'ah-BLAHR', meaning: 'to speak / talk', example: 'Quiero hablar español poco a poco.' },
+          { id: 'es-06', term: 'comer', pron: 'koh-MEHR', meaning: 'to eat', example: 'Me gusta comer pan por la mañana.' },
+          { id: 'es-07', term: 'beber', pron: 'beh-BEHR', meaning: 'to drink', example: 'Bebo agua antes de empezar.' },
+          { id: 'es-08', term: 'estudiar', pron: 'ehs-too-DYAHR', meaning: 'to study', example: 'Estudio una hora cada día.' },
+          { id: 'es-09', term: 'necesitar', pron: 'neh-seh-see-TAHR', meaning: 'to need', example: 'Necesito descansar un poco.' },
+          { id: 'es-10', term: 'querer', pron: 'keh-REHR', meaning: 'to want', example: 'Quiero aprender cuatro idiomas.' },
+          { id: 'es-11', term: 'amigo', pron: 'ah-MEE-goh', meaning: 'friend', example: 'Hablo con mi amiga en inglés.' },
+          { id: 'es-12', term: 'hoy', pron: 'oy', meaning: 'today', example: 'Hoy es un buen día.' },
+          { id: 'es-13', term: 'mañana', pron: 'mah-NYAH-nah', meaning: 'tomorrow / morning', example: 'Mañana practico japonés.' },
+          { id: 'es-14', term: 'descansar', pron: 'verb', meaning: 'to rest', example: 'Descanso después de comer.' },
+          { id: 'es-15', term: 'tranquilo', pron: 'adj.', meaning: 'calm / peaceful', example: 'Mi cuarto está muy tranquilo.' },
+          { id: 'es-16', term: 'aprender', pron: 'verb', meaning: 'to learn', example: 'Aprendo palabras nuevas hoy.' },
+          { id: 'es-17', term: 'escribir', pron: 'verb', meaning: 'to write', example: 'Escribo en mi cuaderno.' },
+          { id: 'es-18', term: 'leer', pron: 'verb', meaning: 'to read', example: 'Leo una historia corta.' },
+          { id: 'es-19', term: 'escuchar', pron: 'verb', meaning: 'to listen', example: 'Escucho música suave.' },
+          { id: 'es-20', term: 'limpiar', pron: 'verb', meaning: 'to clean', example: 'Limpio mi escritorio primero.' },
+          { id: 'es-21', term: 'trabajar', pron: 'verb', meaning: 'to work', example: 'Trabajo como profesora.' },
+          { id: 'es-22', term: 'dormir', pron: 'verb', meaning: 'to sleep', example: 'Duermo bien por la noche.' },
+          { id: 'es-23', term: 'despertarse', pron: 'reflexive verb', meaning: 'to wake up', example: 'Me despierto a las ocho.' },
+          { id: 'es-24', term: 'ducharse', pron: 'reflexive verb', meaning: 'to take a shower', example: 'Me ducho antes de estudiar.' },
+          { id: 'es-25', term: 'preparar', pron: 'verb', meaning: 'to prepare', example: 'Preparo mi clase con calma.' },
+          { id: 'es-26', term: 'entender', pron: 'verb', meaning: 'to understand', example: 'Entiendo un poco más cada día.' },
+          { id: 'es-27', term: 'recordar', pron: 'verb', meaning: 'to remember', example: 'Recuerdo las palabras de ayer.' },
+          { id: 'es-28', term: 'fácil', pron: 'adj.', meaning: 'easy', example: 'Esta lección es muy fácil.' },
+          { id: 'es-29', term: 'difícil', pron: 'adj.', meaning: 'difficult', example: 'A veces es difícil empezar.' },
+          { id: 'es-30', term: 'tiempo', pron: 'noun', meaning: 'time / weather', example: 'Tengo tiempo esta noche.' },
+          { id: 'es-31', term: 'casa', pron: 'noun', meaning: 'house / home', example: 'Estudio en casa muy feliz.' },
+          { id: 'es-32', term: 'agua', pron: 'noun', meaning: 'water', example: 'Bebo un vaso de agua.' },
+          { id: 'es-33', term: 'siempre', pron: 'adverb', meaning: 'always', example: 'Siempre hago un poco cada día.' },
+          { id: 'es-34', term: 'nunca', pron: 'adverb', meaning: 'never', example: 'Nunca me rindo.' },
+          { id: 'es-35', term: 'porque', pron: 'conjunction', meaning: 'because', example: 'Estudio porque me gusta.' },
+          { id: 'es-36', term: 'pero', pron: 'conjunction', meaning: 'but', example: 'Estoy cansada, pero practico.' }
+        ]
+      };
+
+      /* =====================================================================
+         ROTATING GRAMMAR LIBRARIES
+         ===================================================================== */
+      var GRAMMAR_LIBRARY = {
+        de: [
+          { title: 'Verb Position 2 & Separable Verbs', body: 'In main clauses, the conjugated verb always sits in Position 2. Separable prefixes (auf-, ein-, an-, vor-) move to the very end.', pattern: 'Subject + Verb (Pos. 2) + Details + Prefix', examples: ['Ich räume heute mein Zimmer auf.', 'Ich kaufe nach dem Unterricht ein.', 'Wir fangen pünktlich um vier Uhr an.'], tip: 'Say the prefix out loud at the end—it becomes automatic fast!' },
+          { title: 'Subordinating Connectors: weil & obwohl', body: 'Both weil (because) and obwohl (although) send the conjugated verb straight to the end of the clause.', pattern: 'Main clause, + weil/obwohl + ... + VERB.', examples: ['Ich lerne abends, weil es ruhig ist.', 'Ich übe weiter, obwohl ich müde bin.', 'Sie lächelt, weil sie Fortschritt sieht.'], tip: 'Always put a comma right before weil and obwohl.' },
+          { title: 'Adverb Connectors: deshalb & trotzdem', body: 'Unlike weil, adverbs like deshalb (therefore) and trotzdem (nevertheless) keep the verb right next to them in Position 2.', pattern: 'Main clause. + Deshalb/Trotzdem + VERB + Subject.', examples: ['Es regnet, deshalb bleibe ich drinnen.', 'Ich bin müde, trotzdem schreibe ich drei Sätze.', 'Der Tisch ist leer, deshalb konzentriere ich mich gut.'], tip: 'Verb hugs deshalb/trotzdem tightly!' },
+          { title: 'Reflexive Verbs in Everyday Routines', body: 'Many daily routine verbs use a reflexive pronoun (mich, dich, sich) that refers back to the subject.', pattern: 'Ich + Verb + mich + ...', examples: ['Am Abend dusche ich mich zuerst.', 'Ich entspanne mich nach dem Unterricht.', 'Ich konzentriere mich auf eine Aufgabe.'], tip: 'In questions and after adverbs, mich still follows the subject.' },
+          { title: 'Modal Verbs (möchten, müssen, können)', body: 'Modal verbs sit in Position 2 and push the second verb (in infinitive form) to the very end.', pattern: 'Subject + Modal + Details + Infinitive.', examples: ['Ich möchte dieses Jahr B2 erreichen.', 'Ich muss heute zwei Aufgaben erledigen.', 'Kannst du diese Regel nochmal erklären?'], tip: 'Notice the infinitive at the end doesn’t conjugate!' },
+          { title: 'Perfekt Tense for Daily Recap', body: 'In spoken German, talk about completed actions with haben/sein in Position 2 and the past participle at the end.', pattern: 'Subject + haben/sein + ... + Partizip II.', examples: ['Ich habe mein Zimmer aufgeräumt.', 'Wir haben heute viel wiederholt.', 'Ich bin pünktlich aufgestanden.'], tip: 'Use sein for movement or change of state (aufstehen, gehen).' }
+        ],
+        ja: [
+          { title: 'Core Particles: は / を / に / で', body: 'は marks the topic, を marks the direct object, に marks specific time or destination, and で marks where an action happens.', pattern: '[Topic]は [Time]に [Place]で [Object]を [Verb]', examples: ['私は七時に家でお茶を飲みます。', '朝ごはんにパンを食べます。', '友達とカフェで英語を話します。'], tip: 'Think of で as the stage where your action takes place.' },
+          { title: 'Polite Verb Forms: 〜ます / 〜ません / 〜ました', body: 'Use 〜ます for present/future polite actions, 〜ません for negative, and 〜ました for past actions.', pattern: '食べます → 食べません → 食べました', examples: ['今日ノートに新しい言葉を書きます。', 'まだ答えを見ません。', '昨日少し勉強しました。'], tip: 'End every polite daily sentence smoothly with 〜ます or です.' },
+          { title: 'Connecting Actions with Te-Form', body: 'Use the te-form of a verb to link two actions in order ("do A, and then do B").', pattern: '[Verb 1 て-form] + [Verb 2]', examples: ['朝起きて、水を飲みます。', '部屋を掃除して、勉強します。', 'シャワーを浴びて、少し休みます。'], tip: 'The tense of the whole sentence is decided by the final verb.' },
+          { title: 'Expressing Desires: 〜たいです', body: 'Attach 〜たいです to the verb stem (drop 〜ます) to say what you want to do.', pattern: '[Verb stem] + たいです', examples: ['日本語を毎日少しずつ続けたいです。', '温かいお茶を飲みたいです。', '友達と話したいです。'], tip: 'Keep 〜たいです polite by ending with です.' },
+          { title: 'Giving Reasons with から', body: 'Add から after a polite clause to explain "because".', pattern: '[Reason] から、[Result]', examples: ['夜は静かですから、勉強します。', '時間がありますから、少し書きます。', '楽しいですから、毎日続けます。'], tip: 'Short and natural for everyday explanations!' },
+          { title: 'い-Adjectives vs な-Adjectives', body: 'い-adjectives attach directly before nouns (楽しい勉強). な-adjectives need な before nouns (静かな部屋).', pattern: '楽しい時間 | 静かな部屋', examples: ['この問題は簡単です。', '静かな部屋で練習します。', '漢字は少し難しいです。'], tip: 'Check if the adjective ends in 〜い, but remember きれい is a な-adjective.' }
+        ],
+        en: [
+          { title: 'Upgrading Vague Verbs (C1/C2 Precision)', body: 'Replace generic verbs (make better, reduce, look closely) with sharper equivalents: ameliorate, mitigate/alleviate, and scrutinize.', pattern: '"reduce fatigue" → "alleviate cognitive fatigue"', examples: ['Clearing your desk helps ameliorate decision fatigue.', 'Short naps mitigate afternoon exhaustion.', 'Scrutinize your draft for sharper word choice.'], tip: 'One vivid verb beats three weak adverbs.' },
+          { title: 'Hedging & Academic Poise', body: 'Use qualifiers like arguably, remarkably, and plausibly to keep advanced arguments balanced and persuasive.', pattern: 'It is arguably more sustainable to + [verb]', examples: ['Short evening blocks are arguably more sustainable.', 'Her explanation was remarkably lucid.', 'This routine could plausibly bolster recall.'], tip: 'Hedging makes your English sound effortlessly diplomatic.' },
+          { title: 'Nominalization for Concise Prose', body: 'Turn clunky verb phrases into crisp noun phrases to tighten formal and academic writing.', pattern: '"deciding things makes you tired" → "decision fatigue"', examples: ['Consistent review accelerates long-term retention.', 'Her clarity of expression impressed the group.', 'Daily repetition fosters quiet resilience.'], tip: 'Balance nominalization with active verbs so prose stays lively.' },
+          { title: 'Contrast & Concession Structures', body: 'Go beyond "but" with whereas, albeit, and notwithstanding to elevate sentence rhythm.', pattern: 'Clause A, albeit + concise modifier.', examples: ['It was a short session, albeit remarkably productive.', 'Morning hours bring chores, whereas nights bring focus.', 'Notwithstanding fatigue, she completed every card.'], tip: 'Use albeit before short phrases, not full clauses.' },
+          { title: 'Collocations That Sound Native', body: 'Native C2 fluency comes from natural word pairings: stark contrast, cogent argument, fleeting motivation, quiet resilience.', pattern: '[Adjective] + [High-frequency Noun]', examples: ['She presented a cogent argument for pacing.', 'He highlighted a stark contrast between routines.', 'Consistent habits outlast fleeting motivation.'], tip: 'Record new adjectives together with the noun they love.' },
+          { title: 'Emphatic Inversion (C2 Rhetoric)', body: 'Start with a negative or limiting adverb (Rarely, Never, Only then) and invert the subject and auxiliary verb for impact.', pattern: 'Rarely + do/does/have + Subject + Verb', examples: ['Rarely does motivation arrive before action.', 'Only then did the routine feel effortless.', 'Seldom have I seen such meticulous notes.'], tip: 'Use once per paragraph so it keeps its punch!' }
+        ],
+        es: [
+          { title: 'Ser vs. Estar', body: 'Use SER for identity, origin, and permanent traits. Use ESTAR for moods, temporary states, and locations.', pattern: 'Soy profesora (identity) | Estoy tranquila (mood)', examples: ['Soy profesora y trabajo en casa.', 'Hoy estoy muy tranquila.', 'Mi cuarto está limpio y ordenado.'], tip: 'How you feel and where you are? Always use ESTAR!' },
+          { title: 'Regular Present Tense (-ar / -er / -ir)', body: 'Drop the ending and match the subject: yo (-o), tú (-as/-es), él/ella (-a/-e).', pattern: 'hablo / comes / escribes', examples: ['Estudio una hora cada día.', 'Bebo agua antes de empezar.', 'Escribo frases en mi cuaderno.'], tip: 'The yo form is almost always -o across all three groups!' },
+          { title: 'Simple Future with ir a + Infinitive', body: 'Say what you are going to do using voy a + infinitive verb—super practical for daily plans.', pattern: 'Voy a + [infinitive verb]', examples: ['Voy a estudiar español hoy.', 'Voy a limpiar mi escritorio primero.', 'Mañana voy a descansar un poco.'], tip: 'No new verb endings needed—just conjugate ir!' },
+          { title: 'Reflexive Daily Routines', body: 'Actions you do to yourself use me, te, se before the conjugated verb.', pattern: 'Me + [reflexive verb]', examples: ['Me despierto a las ocho.', 'Me ducho antes de estudiar.', 'Por la tarde me relajo en casa.'], tip: 'Keep me right in front of the conjugated verb.' },
+          { title: 'Expressing Likes with gustar', body: 'Say me gusta + singular noun or infinitive verb, and me gustan + plural nouns.', pattern: 'Me gusta + [verb/singular] | Me gustan + [plural]', examples: ['Me gusta aprender cuatro idiomas.', 'Me gusta el té caliente.', 'Me gustan las mañanas tranquilas.'], tip: 'Think of it as "it pleases me" rather than "I like".' },
+          { title: 'Connecting Thoughts: porque, pero & siempre', body: 'Link short beginner sentences smoothly with porque (because), pero (but), and siempre (always).', pattern: '[Idea A] + porque/pero + [Idea B]', examples: ['Estudio porque me gusta mucho.', 'Estoy cansada, pero practico un poco.', 'Siempre hago algo pequeño cada día.'], tip: 'These three tiny words immediately double your fluency.' }
+        ]
+      };
+
+      /* =====================================================================
+         WRITING PROMPTS LIBRARY
+         ===================================================================== */
+      var WRITING_LIBRARY = {
+        de: [
+          { prompt: 'Write 4–6 sentences about your evening routine after showering.', model: 'Am Abend dusche ich mich zuerst und ziehe bequeme Kleidung an. Danach räume ich meinen Schreibtisch auf, weil ich gern in Ruhe lerne. Deshalb fühle ich mich sehr gemütlich und konzentriert.', checks: ['Included a separable verb', 'Used weil or deshalb', 'Capitalized all nouns', 'At least 4 complete sentences'] },
+          { prompt: 'Describe your ideal quiet study desk and how it helps you focus.', model: 'Mein Schreibtisch ist leer und sehr gemütlich. Ich stelle nur mein Heft, einen Stift und Wasser darauf. Deshalb kann ich mich abends viel besser konzentrieren.', checks: ['Used 2+ adjectives', 'Used Verb Position 2 correctly', 'Included a focus word', 'Checked punctuation'] },
+          { prompt: 'Write about a small habit you started this week and why it works.', model: 'Diese Woche habe ich eine neue Gewohnheit angefangen. Ich lerne jeden Tag eine Stunde, obwohl ich manchmal müde bin. Das tägliche Üben lohnt sich wirklich.', checks: ['Used Perfekt or modal verb', 'Used obwohl or weil', 'Mentioned daily routine', 'Checked verb at the end'] },
+          { prompt: 'Explain how you balance teaching classes with learning languages.', model: 'Ich bereite meinen Unterricht am Morgen vor. Am Nachmittag mache ich eine kurze Pause. Danach wiederhole ich die Wörter von gestern, weil ich dieses Jahr B2 erreichen möchte.', checks: ['Used a separable verb', 'Included time expressions', 'Used a connector', 'Clear structure'] }
+        ],
+        ja: [
+          { prompt: 'Write 3–4 polite sentences about what you eat, drink, and study today.', model: '私は今日朝ごはんにパンを食べます。温かいお茶を飲みます。夜に家で日本語を勉強します。とても楽しいです。', checks: ['Used は for topic', 'Used を for object', 'Used に / で accurately', 'Ended with です/ます'] },
+          { prompt: 'Describe your room and one chore you do this week.', model: '私の部屋は静かです。火曜日に洗濯をします。部屋を掃除して、少し休みます。', checks: ['Used an adjective cleanly', 'Mentioned a chore', 'Used te-form or から', 'Polite ending'] },
+          { prompt: 'Write 3 sentences about your English chat and evening study.', model: '友達と英語で話します。とても楽しいですから、毎日続けたいです。七時半にノートに書きます。', checks: ['Used 〜たいです', 'Used から for reason', 'Included time with に', 'Accurate particles'] },
+          { prompt: 'Write a short reflection on how you feel about learning Japanese.', model: '漢字は少し難しいですが、毎日の勉強は楽しいです。少しずつ分かります。ゆっくりで大丈夫です。', checks: ['Used an い-adjective', 'Used が or から', 'Included an encouragement phrase', 'Clear polite style'] }
+        ],
+        en: [
+          { prompt: 'Write a crisp 4-sentence paragraph about your ideal study setup.', model: 'A warm lamp and a spotless desk form the quintessential study setup. Taking a pragmatic approach, I clear clutter to ameliorate fatigue before opening my notebook. Keeping meticulous track of vocabulary turns fleeting motivation into quiet resilience.', checks: ['Used 2+ C1/C2 words naturally', 'Crisp active verbs', 'Varied sentence rhythm', 'Concise phrasing'] },
+          { prompt: 'Explain why small daily habits beat sudden bursts of motivation.', model: 'Motivation is arguably ephemeral, whereas structured habits yield inevitable progress. By alleviating decision fatigue, a simple checklist serves as a catalyst for focus. Over time, tenacious consistency bolsters both confidence and fluency.', checks: ['Included a hedging or contrast word', 'Used 2+ target words', 'Avoided filler words', 'Strong closing sentence'] },
+          { prompt: 'Describe your teaching style or learning philosophy with poise.', model: 'She offered a lucid and candid explanation that eased the conundrum. A calm temperament enables discerning feedback without overwhelming learners. Such methodical support is remarkably effective for long-term retention.', checks: ['Natural collocations', 'High-precision adjectives', 'Logical flow', 'Polished tone'] },
+          { prompt: 'Try using one emphatic inversion (e.g., "Rarely does...") in a 3-sentence reflection.', model: 'Rarely does inspiration arrive before the first five minutes of effort. Only then does the mind settle into a lucid rhythm. This pragmatic shift transforms a cluttered evening into serene productivity.', checks: ['Included emphatic inversion', 'Balanced sentence lengths', 'Used target vocab', 'Cohesive paragraph'] }
+        ],
+        es: [
+          { prompt: 'Write 4 short sentences introducing yourself, your mood, and your study habit.', model: '¡Hola! Soy profesora y estoy muy tranquila en casa. Estudio español cada semana porque me encanta. Bebo agua antes de empezar y descanso después.', checks: ['Used ser for identity', 'Used estar for mood', 'Present tense endings right', 'Used ¡ ! correctly'] },
+          { prompt: 'Describe what you are going to do tomorrow using "voy a + infinitive".', model: 'Mañana voy a despertarme a las ocho. Voy a limpiar mi escritorio primero. Después voy a estudiar español una hora.', checks: ['Used voy a + verb', 'Included a time phrase', 'Used a reflexive verb if possible', 'Clear short sentences'] },
+          { prompt: 'Write 4 sentences about what you like and dislike using "me gusta".', model: 'Me gusta aprender idiomas en casa. Me gusta beber té caliente cuando estudio. A veces es difícil empezar, pero siempre recuerdo mis metas.', checks: ['Used me gusta accurately', 'Used pero or porque', 'Checked spelling & accents', 'Natural flow'] },
+          { prompt: 'Write a mini evening diary entry (4 sentences).', model: 'Me ducho antes de estudiar. Mi cuarto está muy tranquilo esta noche. Escribo frases nuevas en mi cuaderno y escucho música suave.', checks: ['Used a reflexive verb', 'Used estar for state', 'Included 2+ daily words', 'Good punctuation'] }
+        ]
+      };
+
+      /* =====================================================================
+         STATE & STORAGE (100% try/catch safe)
+         ===================================================================== */
+      function getTodayStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function getYesterdayStr() {
+        var d = new Date();
+        d.setDate(d.getDate() - 1);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function defaultState() {
+        return {
+          activeLang: 'de',
+          activeTab: 'words',
+          soundOn: true,
+          speechRate: 1.0,
+          streak: 0,
+          lastDate: null,
+          selectedMonth: { de: 1, ja: 1, en: 1, es: 1 },
+          selectedDay: { de: 1, ja: 1, en: 1, es: 1 },
+          completedDays: {},
+          stars: { de: 0, ja: 0, en: 0, es: 0 },
+          mastered: { de: [], ja: [], en: [], es: [] },
+          customWords: { de: [], ja: [], en: [], es: [] },
+          writingDrafts: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          var p = JSON.parse(raw);
+          var b = defaultState();
+          return {
+            activeLang: p.activeLang || b.activeLang,
+            activeTab: p.activeTab || b.activeTab,
+            soundOn: typeof p.soundOn === 'boolean' ? p.soundOn : true,
+            speechRate: p.speechRate === 0.75 ? 0.75 : 1.0,
+            streak: p.streak || 0,
+            lastDate: p.lastDate || null,
+            selectedMonth: Object.assign({}, b.selectedMonth, p.selectedMonth || {}),
+            selectedDay: Object.assign({}, b.selectedDay, p.selectedDay || {}),
+            completedDays: Object.assign({}, p.completedDays || {}),
+            stars: Object.assign({}, b.stars, p.stars || {}),
+            mastered: Object.assign({}, b.mastered, p.mastered || {}),
+            customWords: Object.assign({}, b.customWords, p.customWords || {}),
+            writingDrafts: Object.assign({}, p.writingDrafts || {})
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      var state = loadState();
+      var quiz = { key: '', questions: [], index: 0, score: 0, answered: false, finished: false, placedTiles: [] };
+      var timerSeconds = 3600;
+      var timerInterval = null;
+      var audioCtx = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function playTone(freq, dur, type, vol, delay) {
+        if (!state.soundOn) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          var t = audioCtx.currentTime + (delay || 0);
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(vol || 0.06, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch (e) {}
+      }
+      function chimeOk() { playTone(587.33, 0.14, 'sine', 0.06, 0); playTone(880, 0.22, 'sine', 0.06, 0.08); }
+      function chimeBad() { playTone(250, 0.18, 'triangle', 0.05, 0); }
+      function chimeCelebrate() {
+        [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+          playTone(f, 0.28, 'triangle', 0.06, i * 0.09);
+        });
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* =====================================================================
+         SAFE WEB SPEECH API PRONUNCIATION (Event-delegated, zero crashes)
+         ===================================================================== */
+      var activeSpeakBtn = null;
+
+      function clearSpeakingState() {
+        if (activeSpeakBtn) {
+          activeSpeakBtn.classList.remove('speaking');
+          activeSpeakBtn = null;
+        }
+      }
+
+      function speakText(text, lang, btn) {
+        try {
+          var clean = String(text || '').trim();
+          if (!clean) return;
+          if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === 'undefined') {
+            showToast('Voice playback is not supported in this browser.');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          clearSpeakingState();
+          var locale = (LANG_META[lang] && LANG_META[lang].locale) ? LANG_META[lang].locale : 'en-US';
+          var utter = new window.SpeechSynthesisUtterance(clean);
+          utter.lang = locale;
+          utter.rate = state.speechRate === 0.75 ? 0.75 : 1.0;
+
+          try {
+            var voices = window.speechSynthesis.getVoices() || [];
+            var base = locale.split('-')[0];
+            var matched = null;
+            for (var i = 0; i < voices.length; i++) {
+              if (voices[i].lang === locale) { matched = voices[i]; break; }
+            }
+            if (!matched) {
+              for (var j = 0; j < voices.length; j++) {
+                if (voices[j].lang && voices[j].lang.toLowerCase().indexOf(base) === 0) { matched = voices[j]; break; }
+              }
+            }
+            if (matched) utter.voice = matched;
+          } catch (ve) {}
+
+          if (btn) {
+            activeSpeakBtn = btn;
+            btn.classList.add('speaking');
+          }
+          utter.onend = clearSpeakingState;
+          utter.onerror = function () {
+            clearSpeakingState();
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          clearSpeakingState();
+        }
+      }
+
+      // Single delegated listener on document.body for all speaker buttons
+      document.body.addEventListener('click', function (e) {
+        try {
+          var target = e.target;
+          while (target && target !== document.body) {
+            if (target.hasAttribute && target.hasAttribute('data-speak')) {
+              e.stopPropagation();
+              var txt = target.getAttribute('data-speak');
+              var lg = target.getAttribute('data-speak-lang') || state.activeLang;
+              speakText(txt, lg, target);
+              return;
+            }
+            target = target.parentNode;
+          }
+        } catch (err) {}
+      });
+
+      /* =====================================================================
+         DYNAMIC DAILY CONTENT ENGINE
+         (12 fresh/rotating words + 3 spaced-repetition review words = 15)
+         ===================================================================== */
+      function getDailyWordSet(lang, month, day) {
+        var pool = (VOCAB_POOLS[lang] || []).concat(state.customWords[lang] || []);
+        var len = pool.length;
+        if (!len) return [];
+        var dayIndex = ((month - 1) * 30) + (day - 1);
+        var start = (dayIndex * 7) % len;
+        var out = [];
+        var seen = {};
+
+        for (var i = 0; i < 12 && out.length < Math.min(12, len); i++) {
+          var w = pool[(start + i) % len];
+          if (!seen[w.id]) {
+            seen[w.id] = true;
+            out.push(Object.assign({}, w, { isReview: false }));
+          }
+        }
+
+        var reviewOffsets = [2, 3, 4];
+        for (var rIdx = 0; rIdx < reviewOffsets.length; rIdx++) {
+          if (out.length >= 15) break;
+          var off = reviewOffsets[rIdx];
+          var prevDayIdx = dayIndex - off;
+          if (prevDayIdx < 0) prevDayIdx += 360;
+          var revStart = (prevDayIdx * 7) % len;
+          for (var r = 0; r < len; r++) {
+            var rw = pool[(revStart + r) % len];
+            if (!seen[rw.id]) {
+              seen[rw.id] = true;
+              out.push(Object.assign({}, rw, { isReview: true }));
+              break;
+            }
+          }
+        }
+
+        for (var k = 0; k < len && out.length < Math.min(15, len); k++) {
+          var fw = pool[(start + k) % len];
+          if (!seen[fw.id]) {
+            seen[fw.id] = true;
+            out.push(Object.assign({}, fw, { isReview: false }));
+          }
+        }
+        return out;
+      }
+
+      function getDailyGrammar(lang, month, day) {
+        var lib = GRAMMAR_LIBRARY[lang] || [];
+        var dayIndex = ((month - 1) * 30) + (day - 1);
+        var today = lib[dayIndex % lib.length];
+        var recall = lib[(dayIndex + lib.length - 2) % lib.length];
+        return { today: today, recall: recall };
+      }
+
+      function getDailyWriting(lang, month, day) {
+        var lib = WRITING_LIBRARY[lang] || [];
+        var dayIndex = ((month - 1) * 30) + (day - 1);
+        return lib[dayIndex % lib.length];
+      }
+
+      /* =====================================================================
+         RENDER CHROME
+         ===================================================================== */
+      function renderChrome() {
+        var totalStars = 0;
+        for (var i = 0; i < LANG_KEYS.length; i++) {
+          totalStars += (state.stars[LANG_KEYS[i]] || 0);
+        }
+        document.getElementById('totalStarsPill').textContent = '⭐ ' + totalStars + ' Stars';
+        document.getElementById('streakPill').textContent = '🔥 ' + state.streak + '-Day Streak';
+        document.getElementById('speedBtn').textContent = state.speechRate === 0.75 ? '🐢 0.75x' : '🐇 1.0x';
+        document.getElementById('soundBtn').textContent = state.soundOn ? '🔔 On' : '🔕 Off';
+
+        var langBtns = document.querySelectorAll('.lang-card-btn');
+        for (var b = 0; b < langBtns.length; b++) {
+          var btn = langBtns[b];
+          var k = btn.getAttribute('data-lang');
+          btn.classList.toggle('active', k === state.activeLang);
+          var m = state.selectedMonth[k] || 1;
+          document.getElementById('badge-' + k).textContent = 'M' + m + ' • ' + getMonthStage(k, m).label;
+        }
+
+        var lang = state.activeLang;
+        var curM = state.selectedMonth[lang] || 1;
+        var curD = state.selectedDay[lang] || 1;
+        var stage = getMonthStage(lang, curM);
+        var monthKey = lang + '-m' + curM;
+        var doneDays = state.completedDays[monthKey] || [];
+        var isDone = doneDays.indexOf(curD) !== -1;
+
+        var sel = document.getElementById('monthSelect');
+        sel.innerHTML = '';
+        for (var mi = 1; mi <= 12; mi++) {
+          var opt = document.createElement('option');
+          opt.value = String(mi);
+          opt.textContent = 'Month ' + mi + ' — ' + getMonthStage(lang, mi).label;
+          if (mi === curM) opt.selected = true;
+          sel.appendChild(opt);
+        }
+
+        document.getElementById('levelPill').textContent = LANG_META[lang].emoji + ' ' + stage.label + ' • Day ' + curD;
+        document.getElementById('monthDesc').textContent = 'M' + curM + ' Day ' + curD + ': ' + stage.desc;
+        document.getElementById('completeDayBtn').textContent = isDone ? '✅ Day ' + curD + ' Completed' : '⭐ Mark Day ' + curD + ' Complete';
+        document.getElementById('langSessionsLabel').textContent = (state.stars[lang] || 0) + ' ' + LANG_META[lang].name + ' stars';
+
+        document.getElementById('dayGridTitle').textContent = '📅 ' + LANG_META[lang].name + ' — Month ' + curM + ' Daily Tracker';
+        document.getElementById('dayGridMeta').textContent = 'Days Completed: ' + doneDays.length + ' / 30';
+
+        var grid = document.getElementById('dayGrid');
+        grid.innerHTML = '';
+        for (var d = 1; d <= 30; d++) {
+          (function (dayNum) {
+            var db = document.createElement('button');
+            var done = doneDays.indexOf(dayNum) !== -1;
+            db.type = 'button';
+            db.className = 'day-btn' + (dayNum === curD ? ' selected' : '') + (done ? ' done' : '');
+            db.innerHTML = '<span>' + dayNum + '</span><span class="d-star">' + (done ? '⭐' : '·') + '</span>';
+            db.addEventListener('click', function () {
+              state.selectedDay[lang] = dayNum;
+              saveState();
+              renderChrome();
+              renderMain();
+            });
+            grid.appendChild(db);
+          })(d);
+        }
+
+        var subBtns = document.querySelectorAll('.sub-tab-btn');
+        for (var sb = 0; sb < subBtns.length; sb++) {
+          subBtns[sb].classList.toggle('active', subBtns[sb].getAttribute('data-tab') === state.activeTab);
+        }
+      }
+
+      /* =====================================================================
+         TAB 1: WORD BANK
+         ===================================================================== */
+      function renderWordBank(panel) {
+        var lang = state.activeLang;
+        var curM = state.selectedMonth[lang] || 1;
+        var curD = state.selectedDay[lang] || 1;
+        var words = getDailyWordSet(lang, curM, curD);
+        var mastered = state.mastered[lang] || [];
+        var masteredCount = 0;
+        for (var i = 0; i < words.length; i++) {
+          if (mastered.indexOf(words[i].id) !== -1) masteredCount++;
+        }
+        var pct = words.length ? Math.round((masteredCount / words.length) * 100) : 0;
+
+        var cardsHtml = '';
+        for (var wi = 0; wi < words.length; wi++) {
+          var w = words[wi];
+          var isM = mastered.indexOf(w.id) !== -1;
+          var cls = 'word-card' + (w.isReview ? ' is-review' : '') + (isM ? ' is-mastered' : '');
+          cardsHtml +=
+            '<div class="' + cls + '">' +
+              '<div class="word-top">' +
+                '<div>' +
+                  '<div class="badges-inline">' +
+                    '<span class="word-term">' + esc(w.term) + '</span>' +
+                    '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(w.term) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>' +
+                    (w.isReview ? '<span class="review-tag">Review</span>' : '') +
+                  '</div>' +
+                  (w.pron ? '<div class="word-pron">' + esc(w.pron) + '</div>' : '') +
+                '</div>' +
+                '<button type="button" class="status-chip ' + (isM ? 'chip-mastered' : 'chip-learning') + '" data-toggle-id="' + esc(w.id) + '">' +
+                  (isM ? 'Mastered ✓' : 'Learning') +
+                '</button>' +
+              '</div>' +
+              '<div class="word-meaning">' + esc(w.meaning) + '</div>' +
+              (w.example ? '<div class="word-example"><span>' + esc(w.example) + '</span><button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(w.example) + '" data-speak-lang="' + lang + '" aria-label="Listen to example">🔊</button></div>' : '') +
+            '</div>';
+        }
+
+        panel.innerHTML =
+          '<div class="panel-head">' +
+            '<h2 class="panel-title">📚 Day ' + curD + ' Word Bank (' + words.length + ' words)</h2>' +
+            '<button type="button" class="btn btn-lavender btn-sm" id="openBulkBtn">📋 Bulk Import</button>' +
+          '</div>' +
+          '<p class="panel-sub">~12 fresh rotating words for Month ' + curM + ', Day ' + curD + ' + 3 <strong>Review</strong> words from earlier days.</p>' +
+          '<div class="prog-meta"><span>Mastered Today</span><span>' + masteredCount + ' / ' + words.length + ' (' + pct + '%)</span></div>' +
+          '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="word-grid">' + cardsHtml + '</div>' +
+          '<div class="form-box">' +
+            '<h3 style="font-size:14.5px; font-weight:800; margin-bottom:8px;">➕ Add a Custom Word to Your Pool</h3>' +
+            '<div class="form-grid">' +
+              '<input class="input" id="newTerm" placeholder="Word or phrase *" />' +
+              '<input class="input" id="newPron" placeholder="Reading / note (optional)" />' +
+              '<input class="input" id="newMeaning" placeholder="English meaning *" />' +
+              '<input class="input" id="newExample" placeholder="Example sentence (optional)" />' +
+            '</div>' +
+            '<button type="button" class="btn btn-sage btn-sm" id="addWordBtn">Save to Word Bank</button>' +
+          '</div>';
+
+        var toggleBtns = panel.querySelectorAll('[data-toggle-id]');
+        for (var ti = 0; ti < toggleBtns.length; ti++) {
+          toggleBtns[ti].addEventListener('click', function () {
+            var id = this.getAttribute('data-toggle-id');
+            var list = state.mastered[lang] || [];
+            var idx = list.indexOf(id);
+            if (idx === -1) { list.push(id); chimeOk(); } else { list.splice(idx, 1); }
+            state.mastered[lang] = list;
+            saveState();
+            renderWordBank(panel);
+          });
+        }
+
+        document.getElementById('openBulkBtn').addEventListener('click', function () {
+          document.getElementById('bulkTextarea').value = '';
+          document.getElementById('bulkModal').classList.add('open');
+        });
+
+        document.getElementById('addWordBtn').addEventListener('click', function () {
+          var term = document.getElementById('newTerm').value.trim();
+          var pron = document.getElementById('newPron').value.trim();
+          var meaning = document.getElementById('newMeaning').value.trim();
+          var example = document.getElementById('newExample').value.trim();
+          if (!term || !meaning) { showToast('Please enter both the word and meaning.'); return; }
+          state.customWords[lang] = state.customWords[lang] || [];
+          state.customWords[lang].push({ id: 'c-' + Date.now(), term: term, pron: pron, meaning: meaning, example: example });
+          saveState();
+          chimeOk();
+          showToast('Saved "' + term + '" to your pool!');
+          renderWordBank(panel);
+        });
+      }
+
+      /* =====================================================================
+         TAB 2: GRAMMAR & LESSON NOTE
+         ===================================================================== */
+      function renderGrammar(panel) {
+        var lang = state.activeLang;
+        var curM = state.selectedMonth[lang] || 1;
+        var curD = state.selectedDay[lang] || 1;
+        var g = getDailyGrammar(lang, curM, curD);
+        var exHtml = '';
+        for (var i = 0; i < g.today.examples.length; i++) {
+          var ex = g.today.examples[i];
+          exHtml += '<li><span>' + esc(ex) + '</span><button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(ex) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button></li>';
+        }
+
+        panel.innerHTML =
+          '<div class="panel-head"><h2 class="panel-title">📖 Day ' + curD + ' Grammar &amp; Lesson Note</h2></div>' +
+          '<div class="lesson-card">' +
+            '<h3>' + esc(g.today.title) + '</h3>' +
+            '<p>' + esc(g.today.body) + '</p>' +
+            '<div class="pattern-box">Formula: ' + esc(g.today.pattern) + '</div>' +
+            '<strong style="font-size:13px;">Examples:</strong>' +
+            '<ul class="model-list">' + exHtml + '</ul>' +
+          '</div>' +
+          '<div class="lesson-card sage">' +
+            '<h3>💡 Quick Tip</h3>' +
+            '<p style="margin-bottom:0;">' + esc(g.today.tip) + '</p>' +
+          '</div>' +
+          '<div class="lesson-card lavender">' +
+            '<h3>🔁 Recall From Earlier</h3>' +
+            '<p style="margin-bottom:4px;"><strong>' + esc(g.recall.title) + ':</strong> ' + esc(g.recall.pattern) + '</p>' +
+            '<p style="margin-bottom:0; font-style:italic;">e.g., ' + esc(g.recall.examples[0]) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(g.recall.examples[0]) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button></p>' +
+          '</div>';
+      }
+
+      /* =====================================================================
+         TAB 3: 30-QUESTION QUIZ (Multiple Choice, Fill, Translation, Unscramble)
+         ===================================================================== */
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function tokenizeSentence(sentence, lang) {
+        var clean = String(sentence || '').trim();
+        if (lang === 'ja') {
+          var parts = clean.match(/[\u3000-\u303f\u3040-\u30ff\u4e00-\u9faf]{1,3}|[^\s]+/g);
+          return parts && parts.length >= 2 ? parts : clean.split('');
+        }
+        return clean.split(/\s+/);
+      }
+
+      function build30Quiz(lang, month, day) {
+        var dailyWords = getDailyWordSet(lang, month, day);
+        var allPool = (VOCAB_POOLS[lang] || []).concat(state.customWords[lang] || []);
+        var qs = [];
+        var types = ['mc', 'fill', 'translate', 'unscramble'];
+
+        for (var i = 0; i < 30; i++) {
+          var w = dailyWords[i % dailyWords.length];
+          var qType = types[i % types.length];
+
+          if (qType === 'mc') {
+            var wrongPool = [];
+            for (var wp = 0; wp < allPool.length; wp++) {
+              if (allPool[wp].meaning !== w.meaning) wrongPool.push(allPool[wp].meaning);
+            }
+            wrongPool = shuffle(wrongPool).slice(0, 3);
+            qs.push({
+              type: 'mc',
+              label: 'Multiple Choice',
+              isReview: !!w.isReview,
+              prompt: w.term,
+              hint: w.pron || '',
+              options: shuffle([w.meaning].concat(wrongPool)),
+              answer: w.meaning,
+              example: w.example || ''
+            });
+          } else if (qType === 'fill') {
+            qs.push({
+              type: 'fill',
+              label: 'Fill in the Blank',
+              isReview: !!w.isReview,
+              prompt: 'Translate to ' + LANG_META[lang].name + ': "' + w.meaning + '"',
+              hint: 'Type the word or phrase, then check the key answer.',
+              answer: w.term,
+              example: w.example || ''
+            });
+          } else if (qType === 'translate') {
+            qs.push({
+              type: 'translate',
+              label: 'Translation',
+              isReview: !!w.isReview,
+              prompt: w.meaning,
+              hint: 'Write the matching ' + LANG_META[lang].name + ' term or phrase.',
+              answer: w.term,
+              example: w.example || ''
+            });
+          } else {
+            var ex = (w.example || w.term).trim();
+            var rawTokens = tokenizeSentence(ex, lang);
+            var tiles = [];
+            for (var t = 0; t < rawTokens.length; t++) {
+              tiles.push({ id: t, text: rawTokens[t] });
+            }
+            qs.push({
+              type: 'unscramble',
+              label: 'Sentence Unscramble',
+              isReview: !!w.isReview,
+              prompt: 'Tap the word tiles in the correct order:',
+              hint: 'Meaning clue: ' + w.meaning,
+              answerTiles: rawTokens,
+              poolTiles: shuffle(tiles),
+              hasSpaces: lang !== 'ja',
+              example: ex
+            });
+          }
+        }
+
+        quiz = {
+          key: lang + '-m' + month + '-d' + day,
+          questions: qs,
+          index: 0,
+          score: 0,
+          answered: false,
+          finished: false,
+          placedTiles: []
+        };
+      }
+
+      function renderQuiz(panel) {
+        var lang = state.activeLang;
+        var curM = state.selectedMonth[lang] || 1;
+        var curD = state.selectedDay[lang] || 1;
+        var curKey = lang + '-m' + curM + '-d' + curD;
+        if (quiz.key !== curKey || !quiz.questions.length) {
+          build30Quiz(lang, curM, curD);
+        }
+
+        if (quiz.finished) {
+          var pct = Math.round((quiz.score / quiz.questions.length) * 100);
+          panel.innerHTML =
+            '<div style="text-align:center; padding:24px 12px;">' +
+              '<div style="font-size:44px;">🎉</div>' +
+              '<h2 style="font-size:21px; font-weight:800; margin:6px 0;">Day ' + curD + ' Quiz Complete!</h2>' +
+              '<p style="font-size:15px; color:#6E5C50; margin-bottom:14px;">Score: <strong>' + quiz.score + ' / ' + quiz.questions.length + ' (' + pct + '%)</strong></p>' +
+              '<button type="button" class="btn btn-sage" id="restartQuizBtn">Start New 30-Q Mix</button>' +
+            '</div>';
+          document.getElementById('restartQuizBtn').addEventListener('click', function () {
+            build30Quiz(lang, curM, curD);
+            renderQuiz(panel);
+          });
+          return;
+        }
+
+        var q = quiz.questions[quiz.index];
+        var progPct = Math.round((quiz.index / quiz.questions.length) * 100);
+        var bodyHtml = '';
+
+        if (q.type === 'mc') {
+          var optsHtml = '';
+          for (var oi = 0; oi < q.options.length; oi++) {
+            optsHtml += '<button type="button" class="quiz-opt" data-opt="' + oi + '">' + esc(q.options[oi]) + '</button>';
+          }
+          bodyHtml = '<div class="quiz-opts">' + optsHtml + '</div>';
+        } else if (q.type === 'fill' || q.type === 'translate') {
+          bodyHtml =
+            '<div class="fill-row">' +
+              '<input type="text" class="input" id="fillInput" placeholder="Type your answer..." autocomplete="off" />' +
+              '<button type="button" class="btn btn-sage btn-sm" id="checkFillBtn">Check Answer</button>' +
+              '<button type="button" class="btn btn-butter btn-sm" id="revealKeyBtn">Show Key</button>' +
+            '</div>';
+        } else {
+          var ansHtml = quiz.placedTiles.length
+            ? quiz.placedTiles.map(function (pt, idx) {
+                return '<button type="button" class="word-tile placed" data-placed-idx="' + idx + '">' + esc(pt.text) + '</button>';
+              }).join('')
+            : '<span style="font-size:12.5px; color:#9C8B7D;">Tap tiles below to build the sentence...</span>';
+          var poolHtml = q.poolTiles.map(function (pt) {
+            var used = false;
+            for (var u = 0; u < quiz.placedTiles.length; u++) {
+              if (quiz.placedTiles[u].id === pt.id) { used = true; break; }
+            }
+            return '<button type="button" class="word-tile' + (used ? ' used' : '') + '" data-pool-id="' + pt.id + '">' + esc(pt.text) + '</button>';
+          }).join('');
+          bodyHtml =
+            '<div class="unscramble-answer-box" id="unscrambleAns">' + ansHtml + '</div>' +
+            '<div class="unscramble-pool">' + poolHtml + '</div>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">' +
+              '<button type="button" class="btn btn-sage btn-sm" id="checkUnscrambleBtn">Check Answer</button>' +
+              '<button type="button" class="btn btn-neutral btn-sm" id="resetTilesBtn">Reset Tiles</button>' +
+              '<button type="button" class="btn btn-butter btn-sm" id="revealKeyBtn">Show Key</button>' +
+            '</div>';
+        }
+
+        panel.innerHTML =
+          '<div class="quiz-topbar">' +
+            '<span style="font-size:14px; font-weight:800;">Question ' + (quiz.index + 1) + ' / ' + quiz.questions.length + '</span>' +
+            '<div style="display:flex; gap:8px; align-items:center;">' +
+              '<span class="pill pill-stars">Score: ' + quiz.score + '</span>' +
+              '<button type="button" class="btn btn-neutral btn-sm" id="regenQuizBtn">↻ Shuffle</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="prog-track"><div class="prog-fill" style="width:' + progPct + '%;"></div></div>' +
+          '<div class="quiz-q-card">' +
+            '<div>' +
+              '<span class="quiz-q-type">' + esc(q.label) + '</span>' +
+              (q.isReview ? '<span class="review-tag">Review</span>' : '') +
+            '</div>' +
+            '<div class="quiz-q-text">' +
+              '<span>' + esc(q.prompt) + '</span>' +
+              (q.type === 'mc' ? '<button type="button" class="speak-btn" data-speak="' + esc(q.prompt) + '" data-speak-lang="' + lang + '" aria-label="Listen to prompt">🔊</button>' : '') +
+            '</div>' +
+            (q.hint ? '<div class="quiz-q-sub">' + esc(q.hint) + '</div>' : '') +
+            bodyHtml +
+            '<div class="feedback-box" id="quizFeedback"></div>' +
+          '</div>' +
+          '<div style="display:flex; justify-content:flex-end;">' +
+            '<button type="button" class="btn btn-peach hidden" id="nextQBtn">' + (quiz.index + 1 === quiz.questions.length ? 'Finish Quiz' : 'Next Question →') + '</button>' +
+          '</div>';
+
+        var fb = document.getElementById('quizFeedback');
+        var nextBtn = document.getElementById('nextQBtn');
+
+        document.getElementById('regenQuizBtn').addEventListener('click', function () {
+          build30Quiz(lang, curM, curD);
+          renderQuiz(panel);
+        });
+
+        if (q.type === 'mc') {
+          var opts = panel.querySelectorAll('.quiz-opt');
+          for (var ob = 0; ob < opts.length; ob++) {
+            opts[ob].addEventListener('click', function () {
+              if (quiz.answered) return;
+              quiz.answered = true;
+              var chosen = q.options[parseInt(this.getAttribute('data-opt'), 10)];
+              for (var k = 0; k < opts.length; k++) {
+                opts[k].disabled = true;
+                if (q.options[parseInt(opts[k].getAttribute('data-opt'), 10)] === q.answer) {
+                  opts[k].classList.add('correct');
+                }
+              }
+              if (chosen === q.answer) {
+                quiz.score++;
+                chimeOk();
+                fb.className = 'feedback-box show ok';
+                fb.innerHTML = '<strong>✨ Correct!</strong>' + (q.example ? '<br>' + esc(q.example) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.example) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>' : '');
+              } else {
+                this.classList.add('wrong');
+                chimeBad();
+                fb.className = 'feedback-box show bad';
+                fb.innerHTML = '<strong>Key Answer:</strong> ' + esc(q.answer) + (q.example ? '<br>' + esc(q.example) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.example) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>' : '');
+              }
+              nextBtn.classList.remove('hidden');
+            });
+          }
+        } else if (q.type === 'fill' || q.type === 'translate') {
+          document.getElementById('checkFillBtn').addEventListener('click', function () {
+            if (quiz.answered) return;
+            var val = document.getElementById('fillInput').value.trim().toLowerCase();
+            var target = q.answer.trim().toLowerCase();
+            quiz.answered = true;
+            if (val && (val === target || target.indexOf(val) !== -1)) {
+              quiz.score++;
+              chimeOk();
+              fb.className = 'feedback-box show ok';
+              fb.innerHTML = '<strong>✨ Great match!</strong> Key Answer: ' + esc(q.answer) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.answer) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>';
+            } else {
+              chimeBad();
+              fb.className = 'feedback-box show bad';
+              fb.innerHTML = '<strong>Key Answer:</strong> ' + esc(q.answer) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.answer) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>';
+            }
+            nextBtn.classList.remove('hidden');
+          });
+          document.getElementById('revealKeyBtn').addEventListener('click', function () {
+            if (quiz.answered) return;
+            quiz.answered = true;
+            fb.className = 'feedback-box show info';
+            fb.innerHTML = '<strong>🔑 Key Answer:</strong> ' + esc(q.answer) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.answer) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>';
+            nextBtn.classList.remove('hidden');
+          });
+        } else {
+          var poolBtns = panel.querySelectorAll('[data-pool-id]');
+          for (var pb = 0; pb < poolBtns.length; pb++) {
+            poolBtns[pb].addEventListener('click', function () {
+              if (quiz.answered) return;
+              var pid = parseInt(this.getAttribute('data-pool-id'), 10);
+              var tile = null;
+              for (var ptIdx = 0; ptIdx < q.poolTiles.length; ptIdx++) {
+                if (q.poolTiles[ptIdx].id === pid) { tile = q.poolTiles[ptIdx]; break; }
+              }
+              if (tile) {
+                var exists = false;
+                for (var eIdx = 0; eIdx < quiz.placedTiles.length; eIdx++) {
+                  if (quiz.placedTiles[eIdx].id === pid) { exists = true; break; }
+                }
+                if (!exists) {
+                  quiz.placedTiles.push(tile);
+                  renderQuiz(panel);
+                }
+              }
+            });
+          }
+          var placedBtns = panel.querySelectorAll('[data-placed-idx]');
+          for (var plb = 0; plb < placedBtns.length; plb++) {
+            placedBtns[plb].addEventListener('click', function () {
+              if (quiz.answered) return;
+              var idx = parseInt(this.getAttribute('data-placed-idx'), 10);
+              quiz.placedTiles.splice(idx, 1);
+              renderQuiz(panel);
+            });
+          }
+          document.getElementById('resetTilesBtn').addEventListener('click', function () {
+            if (quiz.answered) return;
+            quiz.placedTiles = [];
+            renderQuiz(panel);
+          });
+          document.getElementById('checkUnscrambleBtn').addEventListener('click', function () {
+            if (quiz.answered) return;
+            var sep = q.hasSpaces ? ' ' : '';
+            var userStr = quiz.placedTiles.map(function (t) { return t.text; }).join(sep).trim();
+            var targetStr = q.answerTiles.join(sep).trim();
+            quiz.answered = true;
+            if (userStr === targetStr) {
+              quiz.score++;
+              chimeOk();
+              fb.className = 'feedback-box show ok';
+              fb.innerHTML = '<strong>✨ Perfect order!</strong> ' + esc(q.example) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.example) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>';
+            } else {
+              chimeBad();
+              fb.className = 'feedback-box show bad';
+              fb.innerHTML = '<strong>Key Answer:</strong> ' + esc(q.example) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.example) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>';
+            }
+            nextBtn.classList.remove('hidden');
+          });
+          document.getElementById('revealKeyBtn').addEventListener('click', function () {
+            if (quiz.answered) return;
+            quiz.answered = true;
+            fb.className = 'feedback-box show info';
+            fb.innerHTML = '<strong>🔑 Key Answer:</strong> ' + esc(q.example) + '<button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(q.example) + '" data-speak-lang="' + lang + '" aria-label="Listen">🔊</button>';
+            nextBtn.classList.remove('hidden');
+          });
+        }
+
+        nextBtn.addEventListener('click', function () {
+          if (quiz.index + 1 >= quiz.questions.length) {
+            quiz.finished = true;
+            state.stars[lang] = (state.stars[lang] || 0) + 1;
+            saveState();
+            chimeCelebrate();
+            renderChrome();
+          } else {
+            quiz.index++;
+            quiz.answered = false;
+            quiz.placedTiles = [];
+          }
+          renderQuiz(panel);
+        });
+      }
+
+      /* =====================================================================
+         TAB 4: WRITING PRACTICE STUDIO
+         ===================================================================== */
+      function renderWriting(panel) {
+        var lang = state.activeLang;
+        var curM = state.selectedMonth[lang] || 1;
+        var curD = state.selectedDay[lang] || 1;
+        var wp = getDailyWriting(lang, curM, curD);
+        var dailyWords = getDailyWordSet(lang, curM, curD);
+        var newWords = dailyWords.filter(function (w) { return !w.isReview; }).slice(0, 3);
+        var revWord = null;
+        for (var ri = 0; ri < dailyWords.length; ri++) {
+          if (dailyWords[ri].isReview) { revWord = dailyWords[ri]; break; }
+        }
+        var chipsHtml = newWords.map(function (w) {
+          return '<span class="target-chip">' + esc(w.term) + '</span>';
+        }).join('') + (revWord ? '<span class="target-chip rev">Review: ' + esc(revWord.term) + '</span>' : '');
+
+        var draftKey = lang + '-m' + curM + '-d' + curD;
+        var savedText = state.writingDrafts[draftKey] || '';
+        var checkHtml = wp.checks.map(function (c) {
+          return '<li><input type="checkbox" style="margin-top:3px;" /> <span>' + esc(c) + '</span></li>';
+        }).join('');
+
+        panel.innerHTML =
+          '<div class="panel-head"><h2 class="panel-title">✍️ Day ' + curD + ' Writing Practice Studio</h2></div>' +
+          '<div class="prompt-card">' +
+            '<h3>Today\'s Prompt (Month ' + curM + ' • Day ' + curD + ')</h3>' +
+            '<p>' + esc(wp.prompt) + '</p>' +
+            '<div class="target-words-strip">' + chipsHtml + '</div>' +
+          '</div>' +
+          '<textarea class="lined-textarea" id="writingInput" placeholder="Write your response on the lines here...">' + esc(savedText) + '</textarea>' +
+          '<div class="writing-stats">' +
+            '<span id="wordCountLbl">0 words</span>' +
+            '<span>💾 Auto-saved for Day ' + curD + '</span>' +
+          '</div>' +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-sage btn-sm" id="toggleModelBtn">Show Model Answer / Self-Check Key</button>' +
+            '<button type="button" class="btn btn-neutral btn-sm" id="clearDraftBtn">Clear Notebook</button>' +
+          '</div>' +
+          '<div class="model-key-box" id="modelKeyBox">' +
+            '<h4>🔑 Model Answer Key</h4>' +
+            '<p style="font-size:13.5px; color:#2E4A32; margin-bottom:8px; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px;"><span>' + esc(wp.model) + '</span><button type="button" class="speak-btn speak-btn-sm" data-speak="' + esc(wp.model) + '" data-speak-lang="' + lang + '" aria-label="Listen to model answer">🔊</button></p>' +
+            '<strong style="font-size:12.5px; color:#22542A;">Self-Check Criteria:</strong>' +
+            '<ul class="checklist">' + checkHtml + '</ul>' +
+          '</div>';
+
+        var ta = document.getElementById('writingInput');
+        var wc = document.getElementById('wordCountLbl');
+        function updateWc() {
+          var t = ta.value.trim();
+          var count = t ? t.split(/\s+/).length : 0;
+          wc.textContent = count + (count === 1 ? ' word' : ' words') + ' • ' + t.length + ' chars';
+        }
+        updateWc();
+
+        ta.addEventListener('input', function () {
+          state.writingDrafts[draftKey] = ta.value;
+          saveState();
+          updateWc();
+        });
+
+        document.getElementById('toggleModelBtn').addEventListener('click', function () {
+          var box = document.getElementById('modelKeyBox');
+          var isOpen = box.classList.toggle('show');
+          this.textContent = isOpen ? 'Hide Model Answer Key' : 'Show Model Answer / Self-Check Key';
+        });
+
+        document.getElementById('clearDraftBtn').addEventListener('click', function () {
+          ta.value = '';
+          delete state.writingDrafts[draftKey];
+          saveState();
+          updateWc();
+          showToast('Notebook cleared.');
+        });
+      }
+
+      /* =====================================================================
+         MAIN ROUTER
+         ===================================================================== */
+      function renderMain() {
+        var panel = document.getElementById('mainPanel');
+        if (state.activeTab === 'words') renderWordBank(panel);
+        else if (state.activeTab === 'grammar') renderGrammar(panel);
+        else if (state.activeTab === 'quiz') renderQuiz(panel);
+        else renderWriting(panel);
+      }
+
+      /* =====================================================================
+         COZY 60-MINUTE TIMER
+         ===================================================================== */
+      function updateTimerUI() {
+        var m = Math.floor(timerSeconds / 60);
+        var s = timerSeconds % 60;
+        document.getElementById('timerDisplay').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      document.getElementById('timerStartBtn').addEventListener('click', function () {
+        var btn = this;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'Start';
+        } else {
+          btn.textContent = 'Pause';
+          timerInterval = setInterval(function () {
+            if (timerSeconds > 0) {
+              timerSeconds--;
+              updateTimerUI();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              btn.textContent = 'Start';
+              chimeCelebrate();
+              showToast('60-minute study block complete! 🎉');
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', function () {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        timerSeconds = 3600;
+        document.getElementById('timerStartBtn').textContent = 'Start';
+        updateTimerUI();
+      });
+
+      /* =====================================================================
+         GLOBAL CONTROLS & MODALS
+         ===================================================================== */
+      document.getElementById('completeDayBtn').addEventListener('click', function () {
+        var lang = state.activeLang;
+        var curM = state.selectedMonth[lang] || 1;
+        var curD = state.selectedDay[lang] || 1;
+        var monthKey = lang + '-m' + curM;
+        var today = getTodayStr();
+        var yest = getYesterdayStr();
+
+        state.completedDays[monthKey] = state.completedDays[monthKey] || [];
+        if (state.completedDays[monthKey].indexOf(curD) === -1) {
+          state.completedDays[monthKey].push(curD);
+          state.stars[lang] = (state.stars[lang] || 0) + 1;
+          if (state.lastDate !== today) {
+            state.streak = state.lastDate === yest ? (state.streak || 0) + 1 : 1;
+            state.lastDate = today;
+          }
+          saveState();
+          chimeCelebrate();
+          showToast('⭐ Day ' + curD + ' completed for ' + LANG_META[lang].name + '!');
+        } else {
+          showToast('Day ' + curD + ' already has a golden star! 🌟');
+        }
+        renderChrome();
+      });
+
+      var langCardBtns = document.querySelectorAll('.lang-card-btn');
+      for (var lc = 0; lc < langCardBtns.length; lc++) {
+        langCardBtns[lc].addEventListener('click', function () {
+          state.activeLang = this.getAttribute('data-lang');
+          saveState();
+          renderChrome();
+          renderMain();
+        });
+      }
+
+      document.getElementById('monthSelect').addEventListener('change', function (e) {
+        state.selectedMonth[state.activeLang] = parseInt(e.target.value, 10) || 1;
+        saveState();
+        renderChrome();
+        renderMain();
+      });
+
+      var tabBtns = document.querySelectorAll('.sub-tab-btn');
+      for (var tb = 0; tb < tabBtns.length; tb++) {
+        tabBtns[tb].addEventListener('click', function () {
+          state.activeTab = this.getAttribute('data-tab');
+          saveState();
+          renderChrome();
+          renderMain();
+        });
+      }
+
+      document.getElementById('speedBtn').addEventListener('click', function () {
+        state.speechRate = state.speechRate === 0.75 ? 1.0 : 0.75;
+        saveState();
+        renderChrome();
+        showToast(state.speechRate === 0.75 ? 'Voice speed: Slow (0.75x) 🐢' : 'Voice speed: Normal (1.0x) 🐇');
+      });
+
+      document.getElementById('soundBtn').addEventListener('click', function () {
+        state.soundOn = !state.soundOn;
+        saveState();
+        renderChrome();
+        if (state.soundOn) chimeOk();
+      });
+
+      /* Bulk Import Modal */
+      var bulkModal = document.getElementById('bulkModal');
+      function closeBulk() { bulkModal.classList.remove('open'); }
+      document.getElementById('closeBulkBtn').addEventListener('click', closeBulk);
+      document.getElementById('cancelBulkBtn').addEventListener('click', closeBulk);
+      bulkModal.addEventListener('click', function (e) { if (e.target === bulkModal) closeBulk(); });
+
+      document.getElementById('confirmBulkBtn').addEventListener('click', function () {
+        var raw = document.getElementById('bulkTextarea').value.trim();
+        if (!raw) { closeBulk(); return; }
+        var lang = state.activeLang;
+        state.customWords[lang] = state.customWords[lang] || [];
+        var added = 0;
+        var lines = raw.split(/\r?\n/);
+        for (var li = 0; li < lines.length; li++) {
+          var t = lines[li].trim();
+          if (!t) continue;
+          var parts = t.split('|').map(function (p) { return p.trim(); });
+          var term = '', pron = '', meaning = '', example = '';
+          if (parts.length >= 3) { term = parts[0]; pron = parts[1]; meaning = parts[2]; example = parts[3] || ''; }
+          else if (parts.length === 2) { term = parts[0]; meaning = parts[1]; }
+          if (term && meaning) {
+            state.customWords[lang].push({ id: 'c-' + Date.now() + '-' + li, term: term, pron: pron, meaning: meaning, example: example });
+            added++;
+          }
+        }
+        saveState();
+        chimeOk();
+        showToast('Imported ' + added + ' words!');
+        closeBulk();
+        renderMain();
+      });
+
+      /* Backup Modal */
+      var backupModal = document.getElementById('backupModal');
+      function closeBackup() { backupModal.classList.remove('open'); }
+      document.getElementById('backupBtn').addEventListener('click', function () {
+        document.getElementById('backupTextarea').value = '';
+        backupModal.classList.add('open');
+      });
+      document.getElementById('closeBackupBtn').addEventListener('click', closeBackup);
+      document.getElementById('cancelBackupBtn').addEventListener('click', closeBackup);
+      backupModal.addEventListener('click', function (e) { if (e.target === backupModal) closeBackup(); });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        try {
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'cozy-polyglot-backup-' + getTodayStr() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup downloaded!');
+        } catch (e) {
+          showToast('Use Copy JSON instead.');
+        }
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', function () {
+        var ta = document.getElementById('backupTextarea');
+        ta.value = JSON.stringify(state);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Backup JSON copied!'); } catch (e) { showToast('Select & copy manually.'); }
+      });
+
+      document.getElementById('restoreJsonBtn').addEventListener('click', function () {
+        var raw = document.getElementById('backupTextarea').value.trim();
+        if (!raw) return;
+        try {
+          var parsed = JSON.parse(raw);
+          state = Object.assign(defaultState(), parsed);
+          saveState();
+          renderChrome();
+          renderMain();
+          chimeOk();
+          showToast('Backup restored!');
+          closeBackup();
+        } catch (e) {
+          showToast('Invalid JSON backup.');
+        }
+      });
+
+      document.getElementById('resetAllBtn').addEventListener('click', function () {
+        state = defaultState();
+        saveState();
+        renderChrome();
+        renderMain();
+        showToast('All progress reset.');
+        closeBackup();
+      });
+
+      /* Initial Render */
+      renderChrome();
+      renderMain();
+      updateTimerUI();
+    });
+  </script>
+</body>
+</html>
